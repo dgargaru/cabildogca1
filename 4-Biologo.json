@@ -1,0 +1,717 @@
+[
+  {
+    "id": 1,
+    "categoria": "Constitución Española",
+    "pregunta": "1. De las siguientes partes, ¿cuál abre el texto de la Constitución Española de 1978?",
+    "opciones": [
+      "El Título Preliminar.",
+      "El Título 1.",
+      "El Preámbulo."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 2,
+    "categoria": "Constitución Española",
+    "pregunta": "2. ¿En qué se fundamenta la Constitución, según el artículo 2 de la misma?",
+    "opciones": [
+      "En el pueblo español que la refrendó.",
+      "En la indisoluble unidad de la nación española.",
+      "En el poder soberano de las Cortes Generales."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 3,
+    "categoria": "Constitución Española",
+    "pregunta": "3. El artículo 28 de la Constitución trata de la sindicación, la cual es para usted:",
+    "opciones": [
+      "Una consecuencia jurídica de las relaciones mercantiles.",
+      "Un derecho que tienen los ciudadanos.",
+      "Un deber que tienen los ciudadanos."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 4,
+    "categoria": "Constitución Española",
+    "pregunta": "4. ¿Qué clase de derechos pueden protegerse a través del recurso de amparo?",
+    "opciones": [
+      "Todos los contenidos en el capítulo segundo del Título Primero de la Constitución.",
+      "Los reconocidos en el artículo 14, y en la Sección 1ª del Capítulo Segundo del Título I, y en el artículo 30.",
+      "Cualquier clase de derechos o libertades públicas."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 5,
+    "categoria": "Constitución Española",
+    "pregunta": "5. Corresponde al Rey:",
+    "opciones": [
+      "El mandato supremo de las fuerzas armadas.",
+      "Ser informado de los asuntos de Estado y presidir, a estos efectos, las sesiones del Consejo de Ministros, cuando lo estime oportuno, a petición del Presidente del Gobierno.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 6,
+    "categoria": "Constitución Española",
+    "pregunta": "6. Los actos del Rey serán refrendados por:",
+    "opciones": [
+      "El Presidente del Gobierno y, en su caso, por los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso.",
+      "El Presidente del Gobierno. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso.",
+      "Los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 7,
+    "categoria": "Constitución Española",
+    "pregunta": "7. La ley electoral determinará las causas de inelegibilidad e incompatibilidad de los Diputados y Senadores, que comprenderán, en todo caso:",
+    "opciones": [
+      "A los componentes del Tribunal Constitucional.",
+      "A los altos cargos de la Administración del Estado que determine la ley, con la excepción del Defensor del Pueblo.",
+      "A los militares profesionales y miembros de las Fuerzas y Cuerpos de Seguridad y Policía que no estén en activo."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 8,
+    "categoria": "Constitución Española",
+    "pregunta": "8. Las leyes de bases no podrán en ningún caso:",
+    "opciones": [
+      "Autorizar la modificación de la propia ley de bases.",
+      "Facultar para dictar normas con carácter retroactivo.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 9,
+    "categoria": "Constitución Española",
+    "pregunta": "9. El Tribunal Constitucional tiene jurisdicción en todo el territorio español y es competente para conocer:",
+    "opciones": [
+      "Del recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley. La declaración de inconstitucionalidad de una norma jurídica con rango de ley, interpretada por la jurisprudencia, afectará a ésta, si bien la sentencia o sentencias recaídas no perderán el valor de cosa juzgada.",
+      "Del recurso de amparo en general.",
+      "De las demás materias que le atribuyan los reglamentos."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 10,
+    "categoria": "Constitución Española",
+    "pregunta": "10. La iniciativa de reforma constitucional se ejercerá en los términos previstos en los apartados:",
+    "opciones": [
+      "1 y 2 del artículo 89.",
+      "1 y 2 del artículo 87.",
+      "1 y 3 del artículo 87."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 11,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "11. ¿Cuáles son los órganos superiores de la administración de los cabildos insulares?",
+    "opciones": [
+      "El presidente del cabildo insular o miembro electo en quien delegue y los portavoces de los grupos políticos constituidos en el cabildo.",
+      "El presidente del Cabildo insular y consejeros insulares de todos los grupos políticos.",
+      "El Presidente del Cabildo Insular y los consejeros insulares titulares de áreas o departamentos insulares."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 12,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "12. A fin de asegurar el control y dirección de la ejecución por los cabildos insulares de las competencias delegadas, corresponde al Gobierno de Canarias y a la Administración pública de la Comunidad Autónoma:",
+    "opciones": [
+      "La resolución de los recursos que se interpongan contra los actos del cabildo insular.",
+      "La potestad reglamentaria externa, sin perjuicio de la potestad de autoorganización del cabildo insular.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 13,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "13. Contra los actos dictados por los cabildos insulares en el ejercicio de competencias delegadas podrá interponerse recurso:",
+    "opciones": [
+      "Ante el Presidente del Parlamento de Canarias.",
+      "Ante el Presidente del Gobierno de Canarias, como máximo órgano jerárquico de la Administración pública de la Comunidad Autónoma.",
+      "Ante el titular del departamento de la Administración pública de la Comunidad Autónoma competente por razón de la materia a la que se refiera la competencia delegada."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 14,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "14. El derecho de acceso a la documentación por parte de los consejeros insulares se sujetará, además de a las previsiones de la legislación básica de régimen local, a las siguientes:",
+    "opciones": [
+      "El ejercicio de ese derecho no podrá implicar menoscabo u obstaculización de la eficacia administrativa, por lo que podrá ser denegada la petición por resolución del presidente del cabildo insular motivada en esa circunstancia.",
+      "Las conductas voluntariamente obstativas se considerarán realizadas en fraude de ley y con abuso del propio derecho.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 15,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "15. Cuando los trabajadores estén o puedan estar expuestos a un riesgo grave e inminente en su trabajo, el empresario estará obligado:",
+    "opciones": [
+      "Adoptar las medidas y no dar las instrucciones necesarias.",
+      "Informar lo antes posible solo a los trabajadores afectados acerca de la existencia de dicho riesgo.",
+      "Dar las instrucciones necesarias para que, si fuera necesario, abandonar de inmediato el lugar de trabajo."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 16,
+    "categoria": "Igualdad entre mujeres y hombres",
+    "pregunta": "16. Los actos y las cláusulas de los negocios jurídicos que constituyan o causen discriminación por razón de sexo se considerarán:",
+    "opciones": [
+      "Válidos, si todas las partes consienten.",
+      "Anulables y sin efecto durante el primer año; pasado ese tiempo, si no hay denuncia, tendrán efectos legales.",
+      "Nulos y sin efecto."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 17,
+    "categoria": "Violencia de género",
+    "pregunta": "17. La protección jurídica frente a la violencia de género se articuló a través de:",
+    "opciones": [
+      "Ley Orgánica 1/2004, de 28 de diciembre.",
+      "Ley Orgánica 4/2001, de 8 de octubre.",
+      "Ley Orgánica 2/2008, de 14 de diciembre."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 18,
+    "categoria": "Contratos del Sector Público",
+    "pregunta": "18. Los pliegos de cláusulas administrativas particulares deberán aprobarse:",
+    "opciones": [
+      "En todo caso, previamente a la autorización del gasto, conjuntamente con la licitación del contrato.",
+      "Una vez adjudicado el contrato.",
+      "Previamente a la autorización del gasto o conjuntamente con ella, y siempre antes de la licitación del contrato, o de no existir esta, antes de su adjudicación."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 19,
+    "categoria": "Contratos del Sector Público",
+    "pregunta": "19. ¿Cuál de las siguientes no es una de las características de los expedientes de contratación calificados como urgentes?",
+    "opciones": [
+      "Gozarán de preferencia en el despacho por los distintos órganos que intervienen en su tramitación.",
+      "Con carácter general, los plazos establecidos en la Ley 9/2017 para la adjudicación y la licitación se reducen a la mitad.",
+      "Los plazos establecidos en la Ley 9/2017 para la adjudicación y la licitación se reducen a la mitad, sin excepción, incluyendo aquellos que afectan al contratista."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 20,
+    "categoria": "Contratos del Sector Público",
+    "pregunta": "20. ¿Qué administraciones y órganos de los siguientes pueden aprobar los llamados pliegos de cláusulas administrativas generales, que deberán ajustarse a lo contenido en la Ley 9/2017, de 8 de noviembre:",
+    "opciones": [
+      "El Consejo de Ministros.",
+      "Las Comunidades Autónomas.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 21,
+    "categoria": "Protección de Datos",
+    "pregunta": "21. Al ejercer el derecho de rectificación reconocido en el artículo 16 del Reglamento (UE) 2016/679, el afectado deberá indicar en su solicitud:",
+    "opciones": [
+      "La corrección que haya de realizarse.",
+      "Plazo para su resolución.",
+      "A qué datos se refiere y la corrección que haya de realizarse."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 22,
+    "categoria": "Protección de Datos",
+    "pregunta": "22. La Protección de Datos Personales y garantía de los derechos digitales se regula en:",
+    "opciones": [
+      "Ley Orgánica 3/2018, de 5 de diciembre.",
+      "Ley 3/2018, de 5 de diciembre.",
+      "Ley Orgánica 5/2018, de 3 de diciembre."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 23,
+    "categoria": "Protección de Datos",
+    "pregunta": "23. Los datos de tratamientos con fines de videovigilancia serán suprimidos en el plazo máximo desde su captación de:",
+    "opciones": [
+      "Un mes, salvo cuando hubieran de ser conservados para acreditar la comisión de actos que atenten contra la integridad de personas, bienes o instalaciones.",
+      "Setenta y dos horas.",
+      "Quince días."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 24,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "24. Señale la afirmación correcta:",
+    "opciones": [
+      "La comparecencia de los ciudadanos ante las oficinas públicas será obligatoria, entre otras razones, cuando así esté previsto en una norma con rango de Ley.",
+      "Las Administraciones Públicas, de oficio, le entregarán a los ciudadanos certificación haciendo constar su comparecencia.",
+      "Los interesados en un procedimiento que conozcan datos que permitan identificar a otros interesados que no hayan comparecido en él tienen el deber de proporcionárselos a la Administración actuante."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 25,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "25. Es un derecho de los ciudadanos, según el artículo 13 de la Ley 39/2015, de 1 de Octubre del Procedimiento Administrativo Común de las Administraciones Públicas:",
+    "opciones": [
+      "Utilizar las lenguas oficiales en el territorio de su Comunidad Autónoma, de acuerdo a lo previsto en esta Ley.",
+      "Los ciudadanos están obligados a facilitar a la Administración informes.",
+      "La acreditación de la representación."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 26,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "26. Según la ley 39/ 2015, de 1 de Octubre del Procedimiento Administrativo Común de las Administraciones Públicas en su artículo 6, donde se regula los Registros Electrónicos de apoderamiento, cada comunidad autónoma aprobará los modelos de poder inscribibles en el registro de las respectivas administraciones y dichos poderes tendrán una validez máxima de:",
+    "opciones": [
+      "Máxima de 2 años desde la fecha de inscripción.",
+      "Máxima de 5 años desde la fecha de inscripción.",
+      "Máxima de 1 año desde la fecha de inscripción."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 27,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "27. ¿Cuál de los siguientes derechos no se considera un derecho de los ciudadanos en sus relaciones con la administración?",
+    "opciones": [
+      "El derecho la protección de sus datos de carácter personal.",
+      "El derecho al acceso a la información pública, archivos y registros.",
+      "El derecho a presentar alegaciones en cualquier momento del procedimiento."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 28,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "28. ¿Qué sentido otorga la Ley 39/2015, de 1 de Octubre del Procedimiento Administrativo Común de las Administraciones Públicas al silencio administrativo en los procedimientos de revisión de oficio iniciados a solicitud de interesado?",
+    "opciones": [
+      "Estimatorio.",
+      "Desestimatorio.",
+      "Ambas respuestas son falsas."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 29,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "29. El contenido de un acto administrativo ha de ser:",
+    "opciones": [
+      "Posible y lícito.",
+      "Determinado o determinable e ilícito.",
+      "Imposible y lícito"
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 30,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "30. Las cláusulas accesorias de un acto administrativo forman parte del contenido:",
+    "opciones": [
+      "Natural del acto.",
+      "Legal del acto.",
+      "Eventual del acto."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 31,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "31. El principio de inderogabilidad singular establece:",
+    "opciones": [
+      "Las resoluciones administrativas de carácter general no podrán vulnerar lo establecido en una disposición de carácter particular, aunque aquéllas procedan de un órgano de igual o superior jerarquía al que dictó la disposición particular.",
+      "Las resoluciones administrativas de carácter particular no podrán vulnerar lo establecido en una disposición de carácter particular, aunque aquéllas procedan de un órgano de igual o superior jerarquía al que dictó la disposición particular.",
+      "Las resoluciones administrativas de carácter particular no podrán vulnerar lo establecido en una disposición de carácter general, aunque aquéllas procedan de un órgano de igual o superior jerarquía al que dictó la disposición general."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 32,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "32. ¿Cuál es la forma normal de terminación del procedimiento?",
+    "opciones": [
+      "El silencio administrativo.",
+      "La resolución.",
+      "La renuncia al derecho en que se funde la solicitud."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 33,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "33. Los actos del Consejo de Gobierno Insular adoptarán la forma de:",
+    "opciones": [
+      "Reglamento.",
+      "Resolución.",
+      "Acuerdo."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 34,
+    "categoria": "Igualdad entre mujeres y hombres",
+    "pregunta": "34. Todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad constituye:",
+    "opciones": [
+      "Acoso por razón de sexo.",
+      "Discriminación directa por razón de sexo.",
+      "Discriminación indirecta por razón de sexo."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 35,
+    "categoria": "Igualdad entre mujeres y hombres",
+    "pregunta": "35. Según el artículo 15 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, el principio de igualdad de trato y oportunidades informará la actuación de todos los poderes públicos:",
+    "opciones": [
+      "Con carácter transversal.",
+      "De forma equilibrada.",
+      "Con carácter no vinculante."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 36,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "36. Entre los principios de la acción preventiva recogidos por el artículo 15 de la Ley de Prevención de Riesgos Laborales, no figura:",
+    "opciones": [
+      "Tener en cuenta la evolución de la técnica.",
+      "Evitar los riesgos.",
+      "Evaluar los riesgos que se puedan evitar."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 37,
+    "categoria": "Régimen Jurídico del Sector Público",
+    "pregunta": "37. Son motivos de abstención los siguientes:",
+    "opciones": [
+      "Tener interés personal en el asunto de que se trate o en otro en cuya resolución pudiera influir la de aquél; ser administrador de sociedad o entidad interesada, o tener cuestión litigiosa pendiente con algún interesado.",
+      "Tener un vínculo matrimonial o situación de hecho asimilable y el parentesco de consanguinidad dentro del cuarto grado o de afinidad dentro del segundo, con cualquiera de los interesados, con los administradores de entidades o sociedades interesadas y también con los asesores, representantes legales o mandatarios que intervengan en el procedimiento, así como compartir despacho profesional o estar asociado con éstos para el asesoramiento, la representación o el mandato.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 38,
+    "categoria": "Régimen Jurídico del Sector Público",
+    "pregunta": "38. No podrán delegarse las competencias que se ejerzan por delegación:",
+    "opciones": [
+      "Salvo autorización expresa o presunta de una Ley.",
+      "Nunca.",
+      "Salvo autorización expresa de una Ley."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 39,
+    "categoria": "Régimen Jurídico del Sector Público",
+    "pregunta": "39. Las resoluciones administrativas que se adopten por delegación indicarán expresamente esta circunstancia y se considerarán dictadas por el órgano:",
+    "opciones": [
+      "Delegado.",
+      "Delegante.",
+      "El Gobierno."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 40,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "40. Corresponde a la Junta de Gobierno Local:",
+    "opciones": [
+      "La aprobación del proyecto de presupuesto.",
+      "La concesión de cualquier tipo de licencia, salvo que la legislación sectorial la atribuya expresamente a otro órgano.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 41,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "41. La gestión económico-financiera en los municipios de gran población (Título X de la Ley de Bases de Régimen Local) se ajustará a los siguientes criterios:",
+    "opciones": [
+      "Cumplimiento del objetivo de estabilidad presupuestaria, de acuerdo con lo dispuesto en la legislación que lo regule.",
+      "La Unión de las funciones de contabilidad y de fiscalización de la gestión económico-financiera.",
+      "La exclusión de la exigencia del seguimiento de los costes de los servicios."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 42,
+    "categoria": "Unión Europea",
+    "pregunta": "42. El mandato de la Comisión Europea será de:",
+    "opciones": [
+      "Tres años.",
+      "Cinco años.",
+      "Cuatro años."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 43,
+    "categoria": "Unión Europea",
+    "pregunta": "43. El Presidente de la Comisión Europea:",
+    "opciones": [
+      "definirá las orientaciones con arreglo a las cuales la Comisión desempeñará sus funciones.",
+      "determinará la organización interna de la Comisión velando por la coherencia, eficacia y colegialidad de su actuación;",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 44,
+    "categoria": "Unión Europea",
+    "pregunta": "44. El Alto Representante de la Unión para Asuntos Exteriores y Política de Seguridad de la Comisión Europea, puede ser Vicepresidente de la citada Comisión:",
+    "opciones": [
+      "Sí.",
+      "No.",
+      "No, a menos que sea propuesto por el propio Presidente."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 45,
+    "categoria": "Transparencia y acceso a la información pública",
+    "pregunta": "45. Si un ciudadano solicita información a la Administración y son de aplicación los límites de derecho de acceso previstos en el artículo 14 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, pero éstos no afectan a la totalidad de la información:",
+    "opciones": [
+      "Nunca se concederá el acceso parcial a la información.",
+      "Siempre se concederá acceso parcial a la información a la que no le afecte la limitación prevista en el artículo 14.",
+      "Se concederá el acceso parcial previa omisión de la información afectada por el límite de acceso, salvo que de ello resulte una información distorsionada o que carezca de sentido."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 46,
+    "categoria": "Transparencia y acceso a la información pública",
+    "pregunta": "46. En la solicitud de acceso a la información pública el solicitante no está obligado a:",
+    "opciones": [
+      "declarar su identidad.",
+      "motivar la solicitud de acceso a la información.",
+      "indicar una dirección de contacto, preferentemente electrónica."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 47,
+    "categoria": "Transparencia y acceso a la información pública",
+    "pregunta": "47. De acuerdo con el artículo 18 de la Ley 9/2013, de 9 de diciembre, de Transparencia, acceso a la información pública y buen gobierno, algunas de las causas de inadmisión de las solicitudes de acceso a la información pública son las siguientes:",
+    "opciones": [
+      "Que la solicitud se refiera a información que esté en curso de elaboración o de publicación general.",
+      "Que sean solicitudes manifiestamente repetitivas o tengan un carácter abusivo no justificado con la finalidad de transparencia de la propia Ley 9/2013.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 48,
+    "categoria": "Contratos del Sector Público",
+    "pregunta": "48. Según la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público:",
+    "opciones": [
+      "En el contrato menor de obras, deberá añadirse el presupuesto de las obras, sin perjuicio de que deba existir el correspondiente proyecto cuando sea requerido por las disposiciones vigentes.",
+      "En el contrato menor de obras, deberá solicitarse el informe de las oficinas o unidades de supervisión a que se refiere el artículo 235 cuando el trabajo afecte a la estabilidad, seguridad o estanqueidad de la obra.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 49,
+    "categoria": "Contratos del Sector Público",
+    "pregunta": "49. Según la Ley 9/2017, de 8 de noviembre de Contratos del Sector Público, en relación con las obras, servicios y suministros centralizados en el ámbito estatal (sin perjuicio de lo dispuesto en el artículo 229 de dicha Ley), los contratos menores de obra deberán tener un valor estimado inferior a:",
+    "opciones": [
+      "40.000 euros.",
+      "15.000 euros.",
+      "50.000 euros."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 50,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "50. De conformidad con el artículo 15 de la Ley 31/195, de 8 de noviembre, de prevención de Riesgos Laborales, ¿cuál de los siguientes principios ha de regir la acción preventiva de cualquier empresa o administración pública?",
+    "opciones": [
+      "Combatir los riesgos en su origen.",
+      "No tener en cuenta la evolución de la técnica salvo en aquellos casos en que se determine expresamente.",
+      "Sustituir lo peligroso únicamente en aquellos casos que resulte estrictamente necesario."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 51,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "51. De conformidad con el art. 56 de la Ley 8/2015, de 1 de abril, de Cabildos Insulares, la representación máxima del Cabildo la ostenta:",
+    "opciones": [
+      "Los Vicepresidentes.",
+      "El Presidente del Cabildo.",
+      "El Pleno del Cabildo."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 52,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "52. De conformidad con el art. 50 de la Ley 8/2015, de 1 de abril, de Cabildos Insulares, no son órganos de gobierno de los cabildos insulares:",
+    "opciones": [
+      "El Consejo de Gobierno Insular.",
+      "La Junta de portavoces.",
+      "Ninguna respuesta es correcta."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 53,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "53. De conformidad con el art. 57 de la Ley 8/2015, de 1 de abril, de Cabildos Insulares, el nombramiento y cese del personal eventual corresponde a:",
+    "opciones": [
+      "El presidente.",
+      "El consejero competente en materia de recursos humanos.",
+      "Ninguna respuesta es correcta."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 54,
+    "categoria": "Cabildos Insulares y Régimen Local",
+    "pregunta": "54. De conformidad la Ley 8/2015, de 1 de abril, de Cabildos Insulares, la aprobación de la relación de puestos de trabajo corresponde a:",
+    "opciones": [
+      "El Presidente.",
+      "El Consejo de Gobierno Insular.",
+      "El Pleno."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 55,
+    "categoria": "Protección de Datos",
+    "pregunta": "55. Según la Ley 3/2018, de 5 de diciembre, de Protección de Datos Personales y Garantía de los Derechos Digitales, se entenderá otorgado el derecho de acceso del afectado si:",
+    "opciones": [
+      "El responsable del tratamiento facilitara al afectado un sistema de acceso remoto, indirecto y seguro a los datos personales, que garantice, de modo permanente, el acceso a su totalidad.",
+      "El responsable del tratamiento facilitara al afectado un sistema de acceso remoto, directo y seguro a los datos personales, que garantice, de modo permanente, el acceso a su totalidad.",
+      "El responsable del tratamiento facilitara al afectado un sistema de acceso remoto, directo y seguro a los datos personales, que garantice, de modo temporal, el acceso a su totalidad."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 56,
+    "categoria": "Protección de Datos",
+    "pregunta": "56. Según la Ley 3/2018, de 5 de diciembre, de Protección de Datos Personales y Garantía de los Derechos Digitales, se entiende por consentimiento del afectado:",
+    "opciones": [
+      "Toda manifestación de voluntad libre, específica, informada e inequívoca por la que éste acepta, ya sea mediante una declaración o una clara acción afirmativa, el tratamiento de datos personales que le conciernen.",
+      "Toda manifestación de voluntad libre, específica, informada e inequívoca por la que éste acepta, ya sea mediante una declaración o una clara acción negativa, el tratamiento de datos personales que le conciernen.",
+      "Toda manifestación de voluntad libre, específica, informada e inequívoca por la que éste acepta, ya sea mediante una declaración o una clara acción afirmativa, el tratamiento de datos personales que no le conciernen."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 57,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "57. El registro electrónico permite la presentación de documentos:",
+    "opciones": [
+      "De lunes a viernes de 8 a 15 horas.",
+      "De lunes a viernes de 8 a 21 horas.",
+      "Todos los días del año durante las veinticuatro horas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 58,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "58. Cuál de los siguientes aspectos se incluyen en el plan de prevención de riesgos laborales del Cabildo de Gran Canaria:",
+    "opciones": [
+      "La estructura organizativa, las responsabilidades, y las funciones.",
+      "Las prácticas, los procedimientos, los procesos y los recursos necesarios para realizar la acción de prevención de riesgos laborales en el ámbito de nuestra organización.",
+      "Todos los aspectos anteriores se incluyen en dicho plan de prevención."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 59,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "59. Cuáles son los instrumentos esenciales para la gestión y aplicación del plan de prevención de riesgos del Cabildo de Gran Canaria:",
+    "opciones": [
+      "La evaluación de riesgos laborales.",
+      "La planificación de la actividad preventiva.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 60,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "60. Según el Plan de Prevención de Riesgos Laborales del Cabildo de Gran Canaria, el Comité de Seguridad y Salud:",
+    "opciones": [
+      "Estará formado de una parte por los delegados de prevención, y por otra y en igual número, por los representantes de la Corporación.",
+      "Se reunirá trimestralmente y siempre que lo solicite alguna de las representaciones en el mismo.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 61,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "61. Según el Plan de Prevención de Riesgos Laborales del Cabildo de Gran Canaria, La presidencia del Cabildo de Gran Canaria o en quien delegue, tendrá las siguientes funciones:",
+    "opciones": [
+      "Establecer las Políticas de Prevención de Riesgos Laborales, definiendo objetivos y medios.",
+      "Proponer el Manual del Plan de Prevención de Riesgos Laborales y someterlo a su aprobación por el Consejo de Gobierno Insular.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 62,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "62. Según la Ley de Prevención de Riesgos Laborales, forman parte del derecho de los trabajadores a una protección eficaz en materia de seguridad y salud en el trabajo:",
+    "opciones": [
+      "Los derechos de información, consulta y participación.",
+      "Paralización de la actividad en caso de riesgo leve e inminente.",
+      "Ambas respuestas son incorrectas."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 63,
+    "categoria": "Igualdad entre mujeres y hombres",
+    "pregunta": "63. Como se define, según el artículo 9, de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, cualquier trato adverso o efecto negativo que se produzca en una persona como consecuencia de la presentación por su parte de queja, reclamación, denuncia, demanda o recurso, de cualquier tipo, destinados a impedir su discriminación y a exigir el cumplimiento efectivo del principio de igualdad de trato entre mujeres y hombres:",
+    "opciones": [
+      "Discriminación sexual.",
+      "Mainstreaming.",
+      "Discriminación por razón de sexo."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 64,
+    "categoria": "Violencia de género",
+    "pregunta": "64. Dentro de los principios rectores de la Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género, se encuentran:",
+    "opciones": [
+      "Fortalecer el marco penal y procesal vigente para asegurar una protección integral, desde las instancias jurisdiccionales, a las víctimas de violencia de género.",
+      "Promover la colaboración y participación de las entidades, asociaciones y organizaciones que desde la sociedad civil actúan contra la violencia de género.",
+      "Ambas respuestas son correctas."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 65,
+    "categoria": "Procedimiento Administrativo Común",
+    "pregunta": "65. Según el artículo 20 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas. ¿Quiénes serán responsables directos de su tramitación y adoptarán las medidas oportunas para remover los obstáculos que impidan, dificulten o retrasen el ejercicio pleno de los derechos de los interesados o el respeto a sus intereses legítimos, disponiendo lo necesario para evitar y eliminar toda anormalidad en la tramitación de procedimientos?",
+    "opciones": [
+      "Los titulares de las unidades administrativas y el personal al servicio de las Administraciones Públicas, que tuviesen a su cargo la resolución o el despacho de los asuntos.",
+      "Los titulares de las unidades administrativas.",
+      "El personal al servicio de las Administraciones Públicas."
+    ],
+    "respuestaCorrecta": 0
+  }
+]

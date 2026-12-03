@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Test - Oposiciones Cabildo de Gran Canaria</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-md border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('config')">
+        <div class="bg-blue-600 text-white p-2 rounded-lg font-bold text-xl flex items-center justify-center w-10 h-10 shadow-lg shadow-blue-500/30">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">Test Oposiciones</h1>
+          <p class="text-xs text-slate-400">Cabildo de Gran Canaria</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center space-x-2 sm:space-x-4">
+        <button onclick="switchView('config')" class="text-slate-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">
+          <i class="fa-solid fa-sliders mr-1"></i> Configurar
+        </button>
+        <button onclick="switchView('editor')" class="bg-slate-800 hover:bg-slate-700 text-blue-400 px-3 py-2 rounded-md text-sm font-medium border border-slate-700 transition-colors">
+          <i class="fa-solid fa-plus-circle mr-1"></i> Nueva Pregunta
+        </button>
+        <button onclick="exportJSON()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-2 rounded-md text-sm font-medium shadow-sm transition-colors">
+          <i class="fa-solid fa-download mr-1"></i> Exportar Banco (.json)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- 1. CONFIGURATION VIEW -->
+    <section id="view-config" class="space-y-6">
+      
+      <!-- Upper Section: Database Control -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 flex items-center">
+              <i class="fa-solid fa-database text-blue-600 mr-2"></i> Banco de Preguntas Local
+            </h2>
+            <p class="text-sm text-slate-500 mt-1">
+              Las preguntas importadas o creadas se guardan automáticamente en tu navegador.
+            </p>
+          </div>
+          <div class="flex items-center space-x-3">
+            <span id="stat-total-q" class="bg-blue-50 text-blue-700 font-semibold px-3 py-1.5 rounded-full text-sm border border-blue-100">
+              0 Preguntas registradas
+            </span>
+            <button onclick="resetToDefaults()" class="text-xs text-rose-600 hover:text-rose-800 underline font-medium">
+              Restaurar Examen Original
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Import Drop Area -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50/50 hover:bg-blue-50/30 rounded-xl p-5 transition-all text-center flex flex-col items-center justify-center cursor-pointer" onclick="document.getElementById('file-input').click()">
+            <i class="fa-solid fa-file-arrow-up text-3xl text-slate-400 mb-2"></i>
+            <p class="text-sm font-medium text-slate-700">Importar preguntas desde archivo JSON</p>
+            <p class="text-xs text-slate-400 mt-1">Se combinarán con las preguntas actuales sin borrar nada</p>
+            <input type="file" id="file-input" class="hidden" accept=".json" onchange="importJSON(event)">
+          </div>
+
+          <div class="bg-blue-50/50 rounded-xl p-5 border border-blue-100 flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="text-sm font-semibold text-blue-900">Estado de la Base de Datos Local</h3>
+                <p class="text-xs text-blue-700 mt-1" id="db-status-desc">Cargando...</p>
+              </div>
+              <i class="fa-solid fa-hard-drive text-blue-400 text-xl"></i>
+            </div>
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mt-4 pt-3 border-t border-blue-100/60">
+              <span>Categorías registradas: <strong id="stat-total-cat" class="text-slate-800">0</strong></span>
+              <button onclick="exportJSON()" class="text-blue-600 hover:underline">Descargar backup (.json)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Setup Panel -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center">
+          <i class="fa-solid fa-list-check text-blue-600 mr-2"></i> Configurar Nuevo Test
+        </h2>
+
+        <!-- Rules Box -->
+        <div class="mb-6 p-4 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start space-x-3">
+          <i class="fa-solid fa-circle-info text-amber-600 text-base mt-0.5"></i>
+          <div>
+            <strong class="font-semibold">Regla Oficial de Calificación:</strong> Cada respuesta correcta suma <strong>+1 punto</strong>. Cada 4 respuestas incorrectas restan 1 punto (<strong>-0.25 ptos/fallo</strong>). Las preguntas no respondidas no descuentan puntos.
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Category Selection -->
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <label class="block text-sm font-bold text-slate-700">Selecciona las Categorías:</label>
+              <div class="space-x-2 text-xs">
+                <button type="button" onclick="selectAllCategories(true)" class="text-blue-600 hover:underline font-semibold">Seleccionar todas</button>
+                <span class="text-slate-300">|</span>
+                <button type="button" onclick="selectAllCategories(false)" class="text-slate-500 hover:underline">Desmarcar todas</button>
+              </div>
+            </div>
+            <div id="category-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-60 overflow-y-auto custom-scrollbar p-1">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Question Count Slider / Input -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-2">Número de Preguntas:</label>
+              <div class="flex items-center space-x-4">
+                <input type="range" id="question-count-slider" min="5" max="65" value="20" class="flex-1 accent-blue-600" oninput="document.getElementById('question-count-num').value = this.value">
+                <input type="number" id="question-count-num" min="1" value="20" class="w-20 px-3 py-1.5 border border-slate-300 rounded-lg text-center font-bold text-slate-800" oninput="document.getElementById('question-count-slider').value = this.value">
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Disponible en selección actual: <span id="max-available-q" class="font-semibold text-slate-600">0</span></p>
+            </div>
+
+            <div class="flex items-end">
+              <button onclick="startExam()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center space-x-2 text-base">
+                <i class="fa-solid fa-play"></i>
+                <span>Generar y Comenzar Test</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2. EXAM ACTIVE VIEW -->
+    <section id="view-exam" class="hidden space-y-6">
+      
+      <!-- Top Sticky Progress Bar -->
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 sticky top-20 z-40 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center space-x-4">
+          <span class="text-sm font-semibold text-slate-500">Progreso:</span>
+          <span id="exam-progress-text" class="font-bold text-slate-800 text-base">Pregunta 1 de 20</span>
+        </div>
+        <div class="flex items-center space-x-3">
+          <button onclick="finishExam()" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition-colors flex items-center space-x-2">
+            <i class="fa-solid fa-flag-checkered"></i>
+            <span>Finalizar y Corregir</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Questions List container -->
+      <div id="questions-container" class="space-y-6">
+        <!-- Questions render dynamically -->
+      </div>
+
+      <!-- Bottom Actions -->
+      <div class="flex justify-end pt-4">
+        <button onclick="finishExam()" class="bg-rose-600 hover:bg-rose-700 text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-rose-600/20 transition-all">
+          Finalizar y Evaluar Test
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 3. RESULTS VIEW -->
+    <section id="view-results" class="hidden space-y-6">
+      
+      <!-- Score Banner -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 text-center">
+        <h2 class="text-2xl font-bold text-slate-900 mb-2">Resultado del Test</h2>
+        <div class="flex justify-center items-center my-6">
+          <div class="relative w-40 h-40 flex items-center justify-center bg-slate-50 rounded-full border-8 border-blue-500 shadow-inner">
+            <div class="text-center">
+              <span id="result-score" class="text-4xl font-extrabold text-slate-900 block">0.00</span>
+              <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Nota sobre 10</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto mt-6">
+          <div class="bg-emerald-50 border border-emerald-100 p-3 rounded-xl">
+            <span class="block text-xs font-semibold text-emerald-600 uppercase">Aciertos (+1 pt)</span>
+            <span id="result-correct" class="text-xl font-bold text-emerald-700">0</span>
+          </div>
+          <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl">
+            <span class="block text-xs font-semibold text-rose-600 uppercase">Fallos (-0.25 pt)</span>
+            <span id="result-incorrect" class="text-xl font-bold text-rose-700">0</span>
+          </div>
+          <div class="bg-slate-100 border border-slate-200 p-3 rounded-xl">
+            <span class="block text-xs font-semibold text-slate-500 uppercase">En Blanco (0 pt)</span>
+            <span id="result-blank" class="text-xl font-bold text-slate-700">0</span>
+          </div>
+          <div class="bg-blue-50 border border-blue-100 p-3 rounded-xl">
+            <span class="block text-xs font-semibold text-blue-600 uppercase">Puntuación Neta</span>
+            <span id="result-net" class="text-xl font-bold text-blue-700">0 pts</span>
+          </div>
+        </div>
+
+        <div class="mt-8 flex justify-center space-x-4">
+          <button onclick="switchView('config')" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors">
+            Volver al Menú
+          </button>
+          <button onclick="startExam()" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md transition-colors">
+            Repetir Test (Nuevo Aleatorio)
+          </button>
+        </div>
+      </div>
+
+      <!-- Breakdown by category -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Desglose de Rendimiento por Categoría</h3>
+        <div id="results-category-breakdown" class="space-y-3">
+          <!-- Dynamic -->
+        </div>
+      </div>
+
+      <!-- Reviewed Detailed Answers -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+        <h3 class="text-lg font-bold text-slate-900">Revisión Detallada de Preguntas</h3>
+        <div id="results-questions-review" class="space-y-6">
+          <!-- Dynamic -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. NEW QUESTION EDITOR VIEW -->
+    <section id="view-editor" class="hidden space-y-6 max-w-3xl mx-auto">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+          <h2 class="text-xl font-bold text-slate-900 flex items-center">
+            <i class="fa-solid fa-plus-circle text-blue-600 mr-2"></i> Añadir Pregunta al Banco Local
+          </h2>
+          <button onclick="switchView('config')" class="text-slate-400 hover:text-slate-600 text-sm">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <form id="form-add-question" onsubmit="saveNewQuestion(event)" class="space-y-5">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">Categoría / Tema:</label>
+            <input type="text" id="editor-category" placeholder="Ej: Ley 39/2015, Constitución Española..." required list="category-suggestions" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <datalist id="category-suggestions"></datalist>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">Enunciado de la Pregunta:</label>
+            <textarea id="editor-question" rows="3" placeholder="Escribe aquí el texto formal de la pregunta..." required class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <label class="block text-sm font-bold text-slate-700">Respuestas Alternativas (Marcar la correcta):</label>
+            
+            <div class="flex items-center space-x-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <input type="radio" name="correct-option" value="0" required class="w-5 h-5 text-blue-600 accent-blue-600">
+              <span class="font-bold text-slate-500 text-sm">a)</span>
+              <input type="text" id="editor-opt-0" placeholder="Opción A" required class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+            </div>
+
+            <div class="flex items-center space-x-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <input type="radio" name="correct-option" value="1" required class="w-5 h-5 text-blue-600 accent-blue-600">
+              <span class="font-bold text-slate-500 text-sm">b)</span>
+              <input type="text" id="editor-opt-1" placeholder="Opción B" required class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+            </div>
+
+            <div class="flex items-center space-x-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <input type="radio" name="correct-option" value="2" required class="w-5 h-5 text-blue-600 accent-blue-600">
+              <span class="font-bold text-slate-500 text-sm">c)</span>
+              <input type="text" id="editor-opt-2" placeholder="Opción C" required class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+
+          <div class="flex justify-end space-x-3 pt-6 border-t border-slate-100">
+            <button type="button" onclick="switchView('config')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 font-semibold text-sm hover:bg-slate-50">
+              Cancelar
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md">
+              Guardar en Base Local
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    // --- Initial Default Question Dataset (65 Questions Cabildo GC) ---
+    const DEFAULT_QUESTIONS = [
+      { id: 1, categoria: "Constitución Española", pregunta: "1. De acuerdo con lo establecido en el art. 167 de la Constitución Española (CE) relativo al procedimiento de reforma ordinaria, una vez aprobada la reforma por las Cortes Generales, ¿quién puede solicitar que sea sometida a referéndum para su ratificación y en qué plazo?", opciones: ["a) Una décima parte de los miembros de cualquiera de las Cámaras, dentro de los quince días siguientes a su aprobación.", "b) Una quinta parte de los miembros del Congreso, dentro de los treinta días siguientes a su aprobación.", "c) Cincuenta Diputados o cincuenta Senadores, dentro de los quince días siguientes a su aprobación."], respuestaCorrecta: 0 },
+      { id: 2, categoria: "Constitución Española", pregunta: "2. Respecto al orden de sucesión a la Corona en la Constitución Española, según establece el art. 57 ¿qué ocurre con aquellas personas que teniendo derecho a la sucesión en el trono contrajeren matrimonio contra la expresa prohibición del Rey y de las Cortes Generales?", opciones: ["a) Quedarán excluidas en la sucesión a la Corona por sí y sus descendientes.", "b) Perderán sus propios derechos sucesorios, pero se mantendrán intactos los de sus descendientes directos.", "c) Solo el Rey, sin el refrendo de las Cortes, podrá dictar su exclusión mediante un Real Decreto."], respuestaCorrecta: 0 },
+      { id: 3, categoria: "Constitución Española", pregunta: "3. Respecto a la convalidación de los Decretos-leyes (art. 86 CE), si el Congreso decide tramitarlos como proyectos de ley por el procedimiento de urgencia, ¿en qué plazo debe hacerlo?", opciones: ["a) Dentro del plazo de 30 días siguientes a su convalidación.", "b) Dentro del plazo de 30 días siguientes a su promulgación.", "c) En un plazo máximo de 15 días tras su convalidación."], respuestaCorrecta: 0 },
+      { id: 4, categoria: "Constitución Española", pregunta: "4. Corresponde al Rey, según establece el art. 62 de la CE:", opciones: ["a) El mando supremo de las fuerzas armadas.", "b) Ser informado de los asuntos de Estado y presidir, a estos efectos, las sesiones del Consejo de Ministros, cuando lo estime oportuno, a petición del Presidente del Gobierno.", "c) Ambas respuestas son correctas."], respuestaCorrecta: 2 },
+      { id: 5, categoria: "Constitución Española", pregunta: "5. La Constitución Española de 1978, consta de:", opciones: ["a) Un preámbulo, 169 artículos, 3 Disposiciones Adicionales, 5 Disposiciones Transitorias, una Disposición Derogatoria y una Disposiciones Final", "b) 9 títulos, 169 artículos, 3 Disposiciones Adicionales, 9 Disposiciones Transitorias, una Disposición Derogatoria y una Disposición Final.", "c) Un Preámbulo, y 169 artículos divididos en, un Título Preliminar, 10 Títulos, 4 Disposiciones Adicionales, 9 Disposiciones Transitorias, 1 Disposición Derogatoria y 1 Disposición Final."], respuestaCorrecta: 2 },
+      { id: 6, categoria: "Constitución Española", pregunta: "6. El artículo 54 de la CE establece que el Defensor del Pueblo es designado por:", opciones: ["a) El Rey, dando cuenta de su actividad a las Cortes Generales.", "b) Las Cortes Generales", "c) El Congreso de los Diputados"], respuestaCorrecta: 1 },
+      { id: 7, categoria: "Constitución Española", pregunta: "7. ¿Qué procedimiento se utiliza para la protección de los derechos fundamentales reconocidos en los artículos 15 a 29 de la CE?", opciones: ["a) Recurso de amparo ante el Tribunal Constitucional", "b) Procedimiento ordinario de juicio", "c) Ambas opciones son correctas"], respuestaCorrecta: 2 },
+      { id: 8, categoria: "Constitución Española", pregunta: "8. De los siguientes derechos, cual no se encuentra entre los derechos fundamentales recogidos en la Constitución Española:", opciones: ["a) Derecho al honor, a la intimidad personal y familiar y a la propia imagen.", "b) Derecho a elegir libremente su residencia y a circular por el territorio nacional.", "c) Derecho a la propiedad privada y a la herencia."], respuestaCorrecta: 2 },
+      { id: 9, categoria: "Constitución Española", pregunta: "9. ¿Entre qué profesionales deben elegirse los miembros del Tribunal Constitucional según el art. 159 de la CE?", opciones: ["a) Jueces y Fiscales en activo con al menos 10 años de servicio.", "b) Juristas de reconocida competencia con más de quince años de ejercicio profesional.", "c) Abogados con al menos 5 años de ejercicio profesional."], respuestaCorrecta: 1 },
+      { id: 10, categoria: "Constitución Española", pregunta: "10. ¿Cuál es la función principal de las Cortes Generales?", opciones: ["a) Dirigir la política interior y exterior del Estado.", "b) Dirigir la política militar y la defensa del Estado.", "c) Ejercer la potestad legislativa del Estado, aprobar sus presupuestos y controlar la acción del Gobierno"], respuestaCorrecta: 2 },
+      { id: 11, categoria: "Unión Europea", pregunta: "11. Según el artículo 15.2 del Tratado de la Unión Europea, el Consejo Europeo está integrado por:", opciones: ["a) Los Jefes de Estado o de Gobierno de los países de la UE.", "b) Los Jefes de Estado o de Gobierno de los países de la UE, su presidente, y el presidente de la Comisión Europea.", "c) Los Jefes de Estado o de Gobierno de los países de la UE, su presidente, y el presidente del Parlamento Europeo."], respuestaCorrecta: 1 },
+      { id: 12, categoria: "Unión Europea", pregunta: "12. Según los artículos 14.1 y 16.1 del Tratado de la Unión Europea, las funciones legislativas y presupuestarias en la Unión Europea las ejerce:", opciones: ["a) El Parlamento y el Consejo.", "b) El Parlamento y la Comisión Europea.", "c) El Consejo Europeo."], respuestaCorrecta: 0 },
+      { id: 13, categoria: "Unión Europea", pregunta: "13. Según el artículo 17.7 del Tratado de la Unión Europea, la Comisión Europea está presidida por:", opciones: ["a) El Alto Representante de la Unión para Asuntos Exteriores y Política de Seguridad.", "b) El presidente del Parlamento Europeo.", "c) Un presidente propuesto por el Consejo Europeo y elegido por el Parlamento Europeo."], respuestaCorrecta: 2 },
+      { id: 14, categoria: "Régimen Local y Cabildos", pregunta: "14. Según el artículo 60 de la Ley 3/2016, de 16 de junio, de Cabildos Insulares, son órganos directivos de la administración de los cabildos insulares:", opciones: ["a) El presidente o presidenta del cabildo insular, el Consejo de Gobierno, los vicepresidentes o vicepresidentas y los consejeros insulares titulares de áreas o departamentos insulares.", "b) Los órganos de dirección de los organismos autónomos y de las entidades públicas empresariales insulares.", "c) El presidente o presidenta del cabildo insular y el Consejo de Gobierno."], respuestaCorrecta: 1 },
+      { id: 15, categoria: "Régimen Local y Cabildos", pregunta: "15. De conformidad con el art. 63 de la Ley 3/2016, de 16 de junio, de Cabildos Insulares, la representación máxima del Cabildo la ostenta:", opciones: ["a) Los vicepresidentes o vicepresidentas en los que delegue el presidente o presidenta.", "b) El presidente o presidenta del Cabildo.", "c) El Pleno del Cabildo."], respuestaCorrecta: 1 },
+      { id: 16, categoria: "Régimen Local y Cabildos", pregunta: "16. De conformidad con la ley 3/2016, de 16 de junio, de Cabildos Insulares, la aprobación de la relación de puestos de trabajo corresponde a:", opciones: ["a) El presidente o presidenta del Cabildo Insular.", "b) El Consejo de Gobierno Insular.", "c) El Pleno del Cabildo Insular."], respuestaCorrecta: 1 },
+      { id: 17, categoria: "Estatuto Autonomía Canarias", pregunta: "17. Según el art. 71 del Estatuto de Autonomía de Canarias, en el marco de la organización territorial, a las islas les corresponde el ejercicio de las competencias que les son reconocidas como propias. ¿Puede un cabildo insular transferir o delegar el ejercicio de sus funciones administrativas propias en los ayuntamientos?", opciones: ["a) No, las competencias propias de los cabildos son indelegables hacia los ayuntamientos.", "b) Sí, cuando así lo justifiquen los principios de subsidiariedad, descentralización y eficiencia.", "c) Sí, pero requerirá en todo caso la autorización previa y expresa dictada por ley del Parlamento de Canarias."], respuestaCorrecta: 1 },
+      { id: 18, categoria: "Estatuto Autonomía Canarias", pregunta: "18. Según el Estatuto de Autonomía de Canarias, los Cabildos insulares:", opciones: ["a) Constituyen órganos de gobierno, representación y administración de cada isla y gozarán de autonomía en la gestión de sus intereses y el ejercicio de sus competencias propias, de acuerdo con la Constitución, este Estatuto y las leyes.", "b) No constituyen órganos de gobierno, representación y administración de cada isla y gozarán de autonomía...", "c) Constituyen órganos de gobierno, representación, pero no constituyen la administración..."], respuestaCorrecta: 0 },
+      { id: 19, categoria: "Estatuto Autonomía Canarias", pregunta: "19. Según el Estatuto de Autonomía de Canarias, ¿qué derecho se reconoce a todas las personas respecto a las situaciones familiares?", opciones: ["a) El derecho a una prestación económica fija independientemente de su situación familiar.", "b) El derecho a la protección social, jurídica y económica ante situaciones familiares, en sus distintas modalidades.", "c) El derecho a elegir libremente el modelo familiar que será financiado íntegramente por la Administración."], respuestaCorrecta: 1 },
+      { id: 20, categoria: "Estatuto Autonomía Canarias", pregunta: "20. ¿Cuál de los siguientes no es un órgano de relevancia estatutaria de la Comunidad Autónoma de Canarias, según el Estatuto de Autonomía de Canarias?", opciones: ["a) El Parlamento.", "b) El Diputado del Común", "c) La Audiencia de Cuentas."], respuestaCorrecta: 0 },
+      { id: 21, categoria: "Estatuto Autonomía Canarias", pregunta: "21. El deber de contribuir a los gastos públicos mediante impuestos, tasas y contribuciones se menciona en el Estatuto de Autonomía de Canarias, ¿para qué objetivo?", opciones: ["a) Para financiar la seguridad social del Estado.", "b) Para garantizar el desarrollo social y económico de Canarias.", "c) Para financiar la construcción de infraestructuras de ámbito estatal."], respuestaCorrecta: 1 },
+      { id: 22, categoria: "Régimen Local y Cabildos", pregunta: "22. La población del municipio está formada por:", opciones: ["a) Los electores del municipio.", "b) Los residentes mayores de edad.", "c) Las personas inscritas en el Padrón municipal."], respuestaCorrecta: 2 },
+      { id: 23, categoria: "Régimen Local y Cabildos", pregunta: "23. De acuerdo con el reparto de competencias de los órganos municipales, ¿a qué órgano corresponde la concertación de operaciones de crédito (excluyendo las de tesorería) cuando su importe acumulado dentro de cada ejercicio económico exceda del 10 por ciento de los recursos ordinarios del Presupuesto?", opciones: ["a) Al Pleno del Ayuntamiento", "b) Al Alcalde.", "c) A la Junta de Gobierno Local."], respuestaCorrecta: 0 },
+      { id: 24, categoria: "Régimen Local y Cabildos", pregunta: "24. La gestión económico-financiera en los municipios de gran población (Título X de la Ley de Bases de Régimen Local) se ajustará a los siguientes criterios:", opciones: ["a) Cumplimiento del objetivo de estabilidad presupuestaria, de acuerdo con lo dispuesto en la legislación que lo regule.", "b) La Unión de las funciones de contabilidad y de fiscalización de la gestión económico-financiera.", "c) La exclusión de la exigencia del seguimiento de los costes de los servicios."], respuestaCorrecta: 0 },
+      { id: 25, categoria: "Régimen Local y Cabildos", pregunta: "25. El régimen de los Municipios de gran Población, según el art. 121 de la LBRL, se aplica:", opciones: ["a) A municipios cuya población supere los 100.000 habitantes", "b) A los municipios que sean capitales de provincia, capitales autonómicas o sedes de las instituciones autonómicas", "c) A los municipios cuya población supere los 70.000 habitantes."], respuestaCorrecta: 1 },
+      { id: 26, categoria: "Régimen Local y Cabildos", pregunta: "26. La organización municipal responde a las siguientes reglas:", opciones: ["a) El alcalde, teniente alcalde y el pleno existen en todos los Ayuntamientos.", "b) El alcalde en municipios de menos de 2.000 habitantes puede compartir la condición y competencias del teniente alcalde.", "c) El alcalde, teniente alcalde, pleno, junta de gobierno, secretario, interventor, tesorero."], respuestaCorrecta: 0 },
+      { id: 27, categoria: "Régimen Local y Cabildos", pregunta: "27. Conforme al artículo 130 de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, respecto de los órganos superiores y directivos de los municipios de gran población, tienen consideración de órganos directivos:", opciones: ["a) El Alcalde y el titular del órgano de gestión tributaria.", "b) Los miembros de la Junta de Gobierno Local y el interventor general municipal.", "c) Los coordinadores generales de cada área o concejalía."], respuestaCorrecta: 2 },
+      { id: 28, categoria: "Régimen Local y Cabildos", pregunta: "28. Conforme al artículo 26 de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, relativo a las Competencias de los municipios, los servicios que, en todo caso, deberán prestarse, en todos los municipios, serán:", opciones: ["a) Alumbrado público, cementerio, recogida de residuos, limpieza viaria, abastecimiento domiciliario de agua potable, alcantarillado, acceso a los núcleos de población y pavimentación de las vías públicas.", "b) Exclusivamente, transporte colectivo urbano de viajeros y medio ambiente urbano.", "c) Alumbrado público, cementerio, recogida de residuos, limpieza viaria, abastecimiento domiciliario de agua potable, alcantarillado, acceso a los núcleos de población y pavimentación de las vías públicas, además de parque público..."], respuestaCorrecta: 0 },
+      { id: 29, categoria: "Régimen Local y Cabildos", pregunta: "29. Conforme al artículo 137 de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, respecto del Órgano para la resolución de las reclamaciones económico-administrativas de los municipios de gran población, la incoación de expedientes disciplinarios contra los miembros del citado órgano podrá acordarlo:", opciones: ["a) Solamente al Alcalde-Presidente de la corporación...", "b) Solamente el Pleno, que se regirá, en todos sus aspectos, por la normativa aplicable en materia de régimen disciplinario a los funcionarios del ayuntamiento.", "c) La incoación de expedientes disciplinarios es materia supramunicipal..."], respuestaCorrecta: 1 },
+      { id: 30, categoria: "Régimen Local y Cabildos", pregunta: "30. Conforme al artículo 13 de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, relativo a Territorio y Población, la creación de nuevos municipios solo podrá realizarse:", opciones: ["a) Sobre la base de núcleos de población territorialmente diferenciados, de al menos 4.000 habitantes y siempre que los municipios resultantes sean financieramente sostenibles...", "b) Sobre la base de núcleos de población territorialmente diferenciados, de al menos 5.000 habitantes...", "c) Con independencia de su población, exclusivamente cuando provengan de la fusión de municipios colindantes..."], respuestaCorrecta: 1 },
+      { id: 31, categoria: "Transparencia y Buen Gobierno", pregunta: "31. Según el artículo 14 de la Ley 19/2013, de 19 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el derecho al acceso podrá ser limitado cuando acceder a la información suponga un perjuicio para:", opciones: ["a) La protección del medio ambiente.", "b) La seguridad nacional", "c) Las dos anteriores son correctas."], respuestaCorrecta: 2 },
+      { id: 32, categoria: "Transparencia y Buen Gobierno", pregunta: "32. En relación con el procedimiento del derecho de acceso a la información pública regulado en la Ley 19/2013 de Transparencia, la Administración tiene un plazo máximo de un mes para dictar y notificar resolución. ¿Puede ampliarse este plazo?", opciones: ["a) Sí, por otro mes adicional, en el caso de que el volumen o la complejidad de la información que se solicita así lo hagan necesario y previa notificación al solicitante.", "b) Sí, excepcionalmente por quince días más...", "c) No, el plazo precluye al transcurrir el mes..."], respuestaCorrecta: 0 },
+      { id: 33, categoria: "Transparencia y Buen Gobierno", pregunta: "33. El plazo máximo para resolver y notificar la resolución de la reclamación potestativa ante el Consejo de Transparencia y Buen Gobierno (Art. 24.4 Ley 19/2013 Transparencia) es de:", opciones: ["a) Un mes, transcurrido el cual se entiende desestimada.", "b) Tres meses, transcurrido el cual se entiende desestimada.", "c) Tres meses, transcurrido el cual se entiende estimada por silencio positivo"], respuestaCorrecta: 1 },
+      { id: 34, categoria: "Transparencia y Buen Gobierno", pregunta: "34. El artículo 18 de la Ley 19/2013, de 19 de diciembre, de transparencia, acceso a la información pública y buen gobierno, establece que se inadmitirán a trámite mediante resolución motivada, las solicitudes que:", opciones: ["a) Que sean manifiestamente repetitivas o tengan un carácter abusivo no justificado con la finalidad de transparencia de esta Ley.", "b) Cuando ya esté a disposición en un portal web público.", "c) Cuando el órgano al que esté dirigida estime que no procede."], respuestaCorrecta: 0 },
+      { id: 35, categoria: "Transparencia y Buen Gobierno", pregunta: "35. Según el art.22 de la Ley 19/2013, de 9 de diciembre de transparencia, acceso a la información pública y buen gobierno, el acceso a la información se realizará en un plazo no superior a:", opciones: ["a) 20 días.", "b) 5 días.", "c) 10 días."], respuestaCorrecta: 0 },
+      { id: 36, categoria: "Prevención de Riesgos Laborales", pregunta: "36. En relación al control y mejora de la gestión preventiva mediante auditorías externas, ¿qué política aplica el Cabildo de Gran Canaria?", opciones: ["a) Está obligado por la normativa a realizar una auditoría externa cada cuatro años para evaluar la eficacia de su sistema de prevención.", "b) Únicamente realiza auditorías internas...", "c) Se somete de forma voluntaria a una auditoría externa cada cuatro años, a pesar de que la normativa establece que estas obligaciones no son de aplicación a las Administraciones Públicas."], respuestaCorrecta: 2 },
+      { id: 37, categoria: "Prevención de Riesgos Laborales", pregunta: "37. De conformidad con el artículo 15 de la Ley 31/1995, de 8 de noviembre, de prevención de Riesgos Laborales, ¿cuál de los siguientes principios ha de regir la acción preventiva de cualquier empresa o administración pública?.", opciones: ["a) Combatir los riesgos en su origen.", "b) No tener en cuenta la evolución de la técnica...", "c) Sustituir lo peligroso únicamente en aquellos casos que resulte estrictamente necesario."], respuestaCorrecta: 0 },
+      { id: 38, categoria: "Prevención de Riesgos Laborales", pregunta: "38. Según el artículo 33, de la Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales, el empresario deberá consultar a los trabajadores, con la debida antelación, la adopción de las decisiones relativas a:", opciones: ["a) La designación de los trabajadores encargados de las medidas organizativas.", "b) La introducción de nuevas tecnologías y su aplicación en los puestos de trabajo.", "c) La designación de los trabajadores encargados de las medidas de emergencias."], respuestaCorrecta: 1 },
+      { id: 39, categoria: "Prevención de Riesgos Laborales", pregunta: "39. Cuál de los siguientes aspectos se incluyen en el plan de prevención de riesgos laborales del Cabildo de Gran Canaria:", opciones: ["a) La estructura organizativa, las responsabilidades, y las funciones.", "b) Las prácticas, los procedimientos, los procesos y los recursos necesarios...", "c) Todos los aspectos anteriores se incluyen en dicho plan de prevención."], respuestaCorrecta: 2 },
+      { id: 40, categoria: "Prevención de Riesgos Laborales", pregunta: "40. ¿Cuál de las siguientes opciones no sería un principio de la acción preventiva?", opciones: ["a) Evitar los riesgos.", "b) Evaluar los riesgos que no se pueden evitar.", "c) El empresario debe realizar una evaluación inicial."], respuestaCorrecta: 2 },
+      { id: 41, categoria: "Igualdad y Violencia de Género", pregunta: "41. A efectos de la aplicación de la Ley Orgánica 1/2004 de Medidas de Protección Integral contra la Violencia de Género, ¿en el seno de qué tipo de relaciones se considera legalmente que la violencia física o psicológica ejercida por un hombre sobre una mujer constituye violencia de género?", opciones: ["a) Únicamente en aquellas en las que coexista o haya existido vínculo matrimonial...", "b) En las ejercidas por quienes sean o hayan sido sus cónyuges o de quienes estén o hayan estado ligados a ellas por relaciones similares de afectividad, aun sin convivencia.", "c) En cualquier relación de subordinación, abarcando de forma expresa el ámbito laboral jerárquico..."], respuestaCorrecta: 1 },
+      { id: 42, categoria: "Igualdad y Violencia de Género", pregunta: "42. Conforme al artículo 8 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, todo trato desfavorable a las mujeres relacionado con el embarazo o la maternidad constituye:", opciones: ["a) Acoso por razón de sexo.", "b) Discriminación directa por razón de sexo.", "c) Discriminación indirecta por razón de sexo"], respuestaCorrecta: 1 },
+      { id: 43, categoria: "Igualdad y Violencia de Género", pregunta: "43. Conforme al artículo 14 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, serán Criterios generales de actuación de los Poderes Públicos:", opciones: ["a) El compromiso con la efectividad del derecho constitucional de igualdad entre mujeres y hombres...", "b) El establecimiento de medidas que aseguren la conciliación del trabajo y de la vida personal y familiar de las mujeres y los hombres, así como el fomento de la corresponsabilidad en las labores domésticas y en la atención a la familia.", "c) La adopción de las medidas necesarias para la erradicación de la violencia de género..."], respuestaCorrecta: 1 },
+      { id: 44, categoria: "Contratos del Sector Público", pregunta: "44. De acuerdo con el artículo 122 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, una vez aprobados los pliegos de cláusulas administrativas particulares, ¿qué ocurre si el órgano de contratación necesita modificarlos por razones que NO son un error material, de hecho o aritmético?", opciones: ["a) La modificación de los pliegos conllevará obligatoriamente la retroacción de las actuaciones.", "b) Podrán modificarse en cualquier momento antes de la finalización del plazo de presentación de ofertas...", "c) Se requerirá en todo caso un dictamen favorable previo de la junta consultiva..."], respuestaCorrecta: 0 },
+      { id: 45, categoria: "Contratos del Sector Público", pregunta: "45. El Reglamento de la Ley de Contratos de las Administraciones Públicas (RD 1098/2001) determina exigencias específicas para los pliegos. Tratándose de un contrato de obras sujeto a clasificación, ¿qué constituirá acreditación bastante de la solvencia económica, financiera y técnica del empresario?", opciones: ["a) La presentación de una garantía definitiva avalada...", "b) Disponer de la clasificación en el grupo o subgrupo correspondiente al contrato, con categoría igual o superior a la correspondiente a su importe anual medio.", "c) Haber ejecutado sin imposición de penalidades obras de igual naturaleza..."], respuestaCorrecta: 1 },
+      { id: 46, categoria: "Contratos del Sector Público", pregunta: "46. Según el art. 118 de la Ley 9/2017, de 8 de noviembre de Contratos del Sector Público, en relación con las obras, servicios y suministros centralizados en el ámbito estatal, los contratos menores de obra deberán tener un valor estimado inferior a:", opciones: ["a) 40.000 euros.", "b) 15.000 euros.", "c) 50.000 euros."], respuestaCorrecta: 0 },
+      { id: 47, categoria: "Contratos del Sector Público", pregunta: "47. De conformidad con el artículo 122.4 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público:", opciones: ["a) Los contratos se ajustarán al contenido de los pliegos de cláusulas administrativas particulares, cuyas cláusulas se consideran parte integrante de los mismos.", "b) Los contratos se ajustarán al contenido de los pliegos de prescripciones técnicas particulares.", "c) Los criterios de solvencia y adjudicación del contrato... son parte del contenido de los pliegos de prescripciones técnicas particulares."], respuestaCorrecta: 0 },
+      { id: 48, categoria: "Contratos del Sector Público", pregunta: "48. Según el art. 118 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público:", opciones: ["a) En el contrato menor de obras, deberá añadirse el presupuesto de las obras, sin perjuicio de que deba existir el correspondiente proyecto...", "b) En el contrato menor de obras, deberá solicitarse el informe de las oficinas o unidades de supervisión...", "c) Ambas respuestas son correctas"], respuestaCorrecta: 2 },
+      { id: 49, categoria: "Protección de Datos Personales", pregunta: "49. En relación con el consentimiento de los menores de edad previsto en el artículo 7 de la Ley Orgánica 3/2018 de Protección de Datos Personales ¿en qué supuesto el tratamiento de datos basado en su único consentimiento NO será lícito a pesar de que el menor sea mayor de catorce años?.", opciones: ["a) Cuando los datos tratados pertenezcan a las categorías especiales de datos...", "b) Cuando una ley exija la asistencia de los titulares de la patria potestad o tutela para la celebración del acto o negocio jurídico en cuyo contexto se recaba el consentimiento.", "c) Cuando el tratamiento de datos se realice con fines de mercadotecnia directa..."], respuestaCorrecta: 1 },
+      { id: 50, categoria: "Protección de Datos Personales", pregunta: "50. Conforme al Art. 22.3 de la Ley Orgánica 3/2018 de Protección de Datos Personales, en relación con los tratamientos con fines de videovigilancia, ¿cuál es el plazo máximo general en el que los datos serán suprimidos desde su captación?", opciones: ["a) Un mes.", "b) Quince días naturales.", "c) Setenta y dos horas."], respuestaCorrecta: 0 },
+      { id: 51, categoria: "Protección de Datos Personales", pregunta: "51. Según el art. 14 de la Ley Orgánica 3/2018 de Protección de Datos Personales, al ejercer el derecho de rectificación reconocido en el artículo 16 del Reglamento (UE) 2016/679, el afectado deberá indicar en su solicitud:", opciones: ["a) La corrección que haya de realizarse.", "b) Plazo para su resolución.", "c) A qué datos se refiere y la corrección que haya de realizarse."], respuestaCorrecta: 2 },
+      { id: 52, categoria: "Procedimiento Administrativo (Ley 39/2015)", pregunta: "52. Según el art. 16 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, el registro electrónico permite la presentación de documentos:", opciones: ["a) De lunes a viernes de 8 a 15 horas.", "b) De lunes a viernes de 8 a 21 horas.", "c) Todos los días del año durante las veinticuatro horas."], respuestaCorrecta: 2 },
+      { id: 53, categoria: "Procedimiento Administrativo (Ley 39/2015)", pregunta: "53. Según el art. 39.1 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, los actos de las Administraciones Públicas sujetos al Derecho Administrativo se presumirán válidos y producirán efectos:", opciones: ["a) Desde la fecha de su notificación, salvo que en los mismos se disponga otra cosa.", "b) Desde la fecha de su publicación, salvo que en los mismos se disponga otra cosa.", "c) Desde la fecha en que se dicten, salvo que en los mismos se disponga otra cosa."], respuestaCorrecta: 2 },
+      { id: 54, categoria: "Procedimiento Administrativo (Ley 39/2015)", pregunta: "54. Conforme al artículo 39.3 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, con carácter excepcional se podrá otorgar eficacia retroactiva a los actos:", opciones: ["a) Cuando se dicten en sustitución de actos nulos.", "b) Cuando se dicten en sustitución de actos anulados.", "c) Cuando produzcan efectos favorables al interesado, en todo caso."], respuestaCorrecta: 1 },
+      { id: 55, categoria: "Procedimiento Administrativo (Ley 39/2015)", pregunta: "55. Según dispone el artículo 13 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las AAPP, cuál de los siguientes NO ES UN DERECHO de las personas en sus relaciones con las Administraciones Públicas:", opciones: ["a) A exigir las responsabilidades de las Administraciones Públicas y autoridades, cuando así corresponda legalmente.", "b) A utilizar las lenguas oficiales de cualquiera de las Comunidades Autónomas en el territorio.", "c) A comunicarse con las Administraciones Públicas a través de un Punto de Acceso General electrónico de la Administración"], respuestaCorrecta: 1 },
+      { id: 56, categoria: "Procedimiento Administrativo (Ley 39/2015)", pregunta: "56. Según dispone el artículo 14 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las AAPP, las personas físicas podrán elegir en todo momento si se comunican con las AAPP para el ejercicio de sus derechos y obligaciones a través de medios:", opciones: ["a) Electrónicos o no, no pudiendo ser obligados a relacionarse, en ningún caso, a través de medios electrónicos con las AAPP.", "b) Electrónicos o no, salvo que estén obligadas a relacionarse a través de medios electrónicos con las AAPP.", "c) Presenciales o no, salvo que estén obligadas a relacionarse a través de medios electrónicos con las AAPP."], respuestaCorrecta: 1 },
+      { id: 57, categoria: "Procedimiento Administrativo (Ley 39/2015)", pregunta: "57. Según el artículo 19 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, relativo a la comparecencia de las personas, señale la respuesta correcta:", opciones: ["a) En los casos en que proceda la comparecencia, la correspondiente citación no tendrá que hacer constar necesariamente los efectos de no atenderla.", "b) En los casos en que proceda la comparecencia, la correspondiente citación hará constar expresamente el lugar, fecha, hora, los medios disponibles y objeto de la comparecencia, así como los efectos de no atenderla.", "c) En los casos en que proceda la comparecencia, la correspondiente citación sólo hará constar expresamente el lugar y fecha."], respuestaCorrecta: 1 },
+      { id: 58, categoria: "Régimen Jurídico del Sector Público (Ley 40/2015)", pregunta: "58. Según el art. 9 de la Ley 40/2015, de 1 de octubre, del Régimen Jurídico del Sector Público (LRJSP), las resoluciones administrativas que se adopten por delegación indicarán expresamente esta circunstancia y se considerarán dictadas por el órgano:", opciones: ["a) Delegado.", "b) Delegante.", "c) El Gobierno."], respuestaCorrecta: 1 },
+      { id: 59, categoria: "Régimen Jurídico del Sector Público (Ley 40/2015)", pregunta: "59. Conforme al artículo 24.5 de la LRJSP, contra las resoluciones adoptadas en materia de recusación:", opciones: ["a) No cabrá recurso, sin perjuicio de la posibilidad de alegar la recusación al interponer el recurso que proceda contra el acto que ponga fin al procedimiento.", "b) Se podrá interponer recurso de alzada.", "c) Se podrá interponer recurso potestativo de reposición."], respuestaCorrecta: 0 },
+      { id: 60, categoria: "Régimen Jurídico del Sector Público (Ley 40/2015)", pregunta: "60. Conforme al artículo 6 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, los órganos administrativos podrán dirigir las actividades:", opciones: ["a) De sus órganos jerárquicamente dependientes mediante circulares y resoluciones.", "b) De sus órganos jerárquicamente dependientes mediante decretos y resoluciones.", "c) De sus órganos jerárquicamente dependientes mediante instrucciones y órdenes de servicio."], respuestaCorrecta: 2 },
+      { id: 61, categoria: "Prevención de Riesgos Laborales", pregunta: "61. (RESERVA) Según el Plan de Prevención de Riesgos Laborales del Cabildo de Gran Canaria, el Comité de Seguridad y Salud:", opciones: ["a) Estará formado de una parte por los delegados de prevención, y por otra y en igual número, por los representantes de la Corporación.", "b) Se reunirá trimestralmente y siempre que lo solicite alguna de las representaciones en el mismo.", "c) Ambas respuestas son correctas."], respuestaCorrecta: 2 },
+      { id: 62, categoria: "Contratos del Sector Público", pregunta: "62. (RESERVA) ¿Cuándo puede emplearse el trámite de emergencia según la ley 9/2017, de 8 de noviembre, de Contratos del Sector Público?", opciones: ["a) Cuando la Administración tenga que actuar de manera inmediata a causa de acontecimientos catastróficos, de situaciones que supongan grave peligro o de necesidades que afecten a la defensa nacional.", "b) Cuando resultante de acontecimientos imprevisibles...", "c) Cuando exista una crisis económica..."], respuestaCorrecta: 0 },
+      { id: 63, categoria: "Procedimiento Administrativo (Ley 39/2015)", pregunta: "63. (RESERVA) Cuál será la lengua de los procedimientos tramitados por la Administración General del Estado, según el artículo 15.1 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las AAPP?", opciones: ["a) La correspondiente a la Comunidad Autónoma donde se inicie el procedimiento.", "b) El castellano o cualquiera de las lenguas oficiales...", "c) El castellano, no obstante, los interesados que se dirijan a órganos de la Administración General del Estado con sede en el territorio de una Comunidad Autónoma podrán utilizar también la lengua que sea cooficial de ella."], respuestaCorrecta: 2 },
+      { id: 64, categoria: "Procedimiento Administrativo (Ley 39/2015)", pregunta: "64. (RESERVA) Conforme al artículo 16.1 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las AAPP:", opciones: ["a) Cada administración podrá disponer de un Registro Electrónico General.", "b) La administración dispondrá de un Registro Electrónico General común a todas ellas.", "c) Cada administración dispondrá de un Registro Electrónico General."], respuestaCorrecta: 2 },
+      { id: 65, categoria: "Régimen Jurídico del Sector Público (Ley 40/2015)", pregunta: "65. (RESERVA) En relación con la delegación de firma (artículo 12 Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público), señale la afirmación correcta:", opciones: ["a) En las resoluciones que se firmen por delegación no hará falta hacer constar esta circunstancia.", "b) La delegación de firma no alterará la competencia del órgano delegante y para su validez no será necesaria su publicación.", "c) La delegación de firma debe publicarse en el boletín oficial para ser válida."], respuestaCorrecta: 1 }
+    ];
+
+    // Global State Variables
+    let databaseQuestions = [];
+    let currentExamQuestions = [];
+    let userAnswers = {};
+
+    const STORAGE_KEY = "cabildo_test_db_v2";
+
+    // Initialize application on DOM Load
+    document.addEventListener("DOMContentLoaded", () => {
+      loadDatabase();
+      populateCategorySuggestions();
+    });
+
+    // --- Database Persistence (LocalStorage + Fusion) ---
+    function loadDatabase() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        try {
+          databaseQuestions = JSON.parse(stored);
+        } catch (e) {
+          databaseQuestions = [...DEFAULT_QUESTIONS];
+        }
+      } else {
+        databaseQuestions = [...DEFAULT_QUESTIONS];
+        saveDatabase();
+      }
+      renderConfigUI();
+    }
+
+    function saveDatabase() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(databaseQuestions));
+      renderConfigUI();
+    }
+
+    function resetToDefaults() {
+      if (confirm("¿Seguro que deseas restaurar el banco al examen original del Cabildo (65 preguntas)? Se eliminarán las preguntas añadidas posteriormente.")) {
+        databaseQuestions = [...DEFAULT_QUESTIONS];
+        saveDatabase();
+      }
+    }
+
+    // --- Configuration UI Rendering ---
+    function renderConfigUI() {
+      document.getElementById("stat-total-q").innerText = `${databaseQuestions.length} Preguntas registradas`;
+      
+      const categoriesMap = {};
+      databaseQuestions.forEach(q => {
+        categoriesMap[q.categoria] = (categoriesMap[q.categoria] || 0) + 1;
+      });
+
+      const catKeys = Object.keys(categoriesMap);
+      document.getElementById("stat-total-cat").innerText = catKeys.length;
+      document.getElementById("db-status-desc").innerText = `El banco local cuenta con ${databaseQuestions.length} preguntas distribuidas en ${catKeys.length} materias.`;
+
+      const catContainer = document.getElementById("category-checkboxes");
+      catContainer.innerHTML = "";
+
+      catKeys.forEach((cat, index) => {
+        const count = categoriesMap[cat];
+        const div = document.createElement("label");
+        div.className = "flex items-center p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-blue-300 transition-all cursor-pointer";
+        div.innerHTML = `
+          <input type="checkbox" value="${cat}" checked onchange="updateMaxQuestionCount()" class="cat-checkbox w-4 h-4 text-blue-600 rounded accent-blue-600">
+          <div class="ml-3 flex-1 overflow-hidden">
+            <span class="block text-xs font-bold text-slate-800 truncate">${cat}</span>
+            <span class="block text-[11px] text-slate-400 font-medium">${count} preguntas</span>
+          </div>
+        `;
+        catContainer.appendChild(div);
+      });
+
+      updateMaxQuestionCount();
+    }
+
+    function selectAllCategories(status) {
+      document.querySelectorAll(".cat-checkbox").forEach(cb => cb.checked = status);
+      updateMaxQuestionCount();
+    }
+
+    function getSelectedCategories() {
+      return Array.from(document.querySelectorAll(".cat-checkbox:checked")).map(cb => cb.value);
+    }
+
+    function updateMaxQuestionCount() {
+      const selectedCats = getSelectedCategories();
+      const filtered = databaseQuestions.filter(q => selectedCats.includes(q.categoria));
+      const maxCount = filtered.length;
+
+      document.getElementById("max-available-q").innerText = maxCount;
+      const slider = document.getElementById("question-count-slider");
+      const numInput = document.getElementById("question-count-num");
+
+      slider.max = Math.max(1, maxCount);
+      if (parseInt(slider.value) > maxCount) slider.value = maxCount || 1;
+      if (parseInt(numInput.value) > maxCount) numInput.value = maxCount || 1;
+    }
+
+    // --- JSON Import / Export ---
+    function exportJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(databaseQuestions, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `banco_preguntas_cabildo_${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported)) {
+            let addedCount = 0;
+            imported.forEach(item => {
+              if (item.pregunta && item.opciones && item.categoria && item.respuestaCorrecta !== undefined) {
+                // Ensure unique ID
+                const exists = databaseQuestions.some(q => q.pregunta === item.pregunta);
+                if (!exists) {
+                  databaseQuestions.push({
+                    id: Date.now() + Math.floor(Math.random() * 1000),
+                    categoria: item.categoria,
+                    pregunta: item.pregunta,
+                    opciones: item.opciones,
+                    respuestaCorrecta: parseInt(item.respuestaCorrecta)
+                  });
+                  addedCount++;
+                }
+              }
+            });
+            saveDatabase();
+            alert(`¡Importación completada con éxito! Se añadieron ${addedCount} preguntas nuevas a la base de datos local.`);
+          } else {
+            alert("El formato del archivo JSON debe ser una lista/array de preguntas.");
+          }
+        } catch (err) {
+          alert("Error al leer el archivo JSON: Formato no válido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // --- Editor & New Question Addition ---
+    function populateCategorySuggestions() {
+      const suggestions = document.getElementById("category-suggestions");
+      suggestions.innerHTML = "";
+      const categories = [...new Set(databaseQuestions.map(q => q.categoria))];
+      categories.forEach(cat => {
+        const option = document.createElement("option");
+        option.value = cat;
+        suggestions.appendChild(option);
+      });
+    }
+
+    function saveNewQuestion(event) {
+      event.preventDefault();
+      const categoria = document.getElementById("editor-category").value.trim();
+      const pregunta = document.getElementById("editor-question").value.trim();
+      const opt0 = document.getElementById("editor-opt-0").value.trim();
+      const opt1 = document.getElementById("editor-opt-1").value.trim();
+      const opt2 = document.getElementById("editor-opt-2").value.trim();
+      const selectedRadio = document.querySelector('input[name="correct-option"]:checked');
+
+      if (!categoria || !pregunta || !opt0 || !opt1 || !opt2 || !selectedRadio) {
+        alert("Por favor completa todos los campos del formulario.");
+        return;
+      }
+
+      const newQ = {
+        id: Date.now(),
+        categoria: categoria,
+        pregunta: pregunta,
+        opciones: [`a) ${opt0.replace(/^[a-c]\)\s*/i, '')}`, `b) ${opt1.replace(/^[a-c]\)\s*/i, '')}`, `c) ${opt2.replace(/^[a-c]\)\s*/i, '')}`],
+        respuestaCorrecta: parseInt(selectedRadio.value)
+      };
+
+      databaseQuestions.push(newQ);
+      saveDatabase();
+      populateCategorySuggestions();
+      
+      document.getElementById("form-add-question").reset();
+      alert("¡Pregunta guardada con éxito en tu base de datos local!");
+      switchView('config');
+    }
+
+    // --- Navigation & Views ---
+    function switchView(viewName) {
+      document.getElementById("view-config").classList.add("hidden");
+      document.getElementById("view-exam").classList.add("hidden");
+      document.getElementById("view-results").classList.add("hidden");
+      document.getElementById("view-editor").classList.add("hidden");
+
+      document.getElementById(`view-${viewName}`).classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    // --- Exam Generation & Logic ---
+    function startExam() {
+      const selectedCats = getSelectedCategories();
+      if (selectedCats.length === 0) {
+        alert("Selecciona al menos una categoría para el test.");
+        return;
+      }
+
+      const available = databaseQuestions.filter(q => selectedCats.includes(q.categoria));
+      const targetCount = parseInt(document.getElementById("question-count-num").value) || 10;
+
+      // Shuffle and pick subset
+      const shuffled = [...available].sort(() => 0.5 - Math.random());
+      currentExamQuestions = shuffled.slice(0, Math.min(targetCount, available.length));
+      userAnswers = {};
+
+      renderExam();
+      switchView("exam");
+    }
+
+    function renderExam() {
+      const container = document.getElementById("questions-container");
+      container.innerHTML = "";
+
+      currentExamQuestions.forEach((q, index) => {
+        const qCard = document.createElement("div");
+        qCard.className = "bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4";
+        qCard.innerHTML = `
+          <div class="flex items-start justify-between">
+            <span class="inline-block bg-slate-100 text-slate-700 font-bold text-xs px-3 py-1 rounded-full">
+              Pregunta ${index + 1} de ${currentExamQuestions.length}
+            </span>
+            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100">
+              ${q.categoria}
+            </span>
+          </div>
+
+          <h3 class="text-base font-semibold text-slate-800 leading-relaxed">${q.pregunta}</h3>
+
+          <div class="space-y-2 pt-2">
+            ${q.opciones.map((opt, optIdx) => `
+              <label class="flex items-start p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50/40 hover:border-blue-300 transition-all cursor-pointer">
+                <input type="radio" name="exam-q-${q.id}" value="${optIdx}" onchange="selectAnswer(${q.id}, ${optIdx})" class="mt-0.5 w-4 h-4 text-blue-600 accent-blue-600">
+                <span class="ml-3 text-sm font-medium text-slate-700 leading-snug">${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(qCard);
+      });
+
+      updateExamProgress();
+    }
+
+    function selectAnswer(qId, optIdx) {
+      userAnswers[qId] = optIdx;
+      updateExamProgress();
+    }
+
+    function updateExamProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById("exam-progress-text").innerText = `Respondidas: ${answeredCount} de ${currentExamQuestions.length}`;
+    }
+
+    // --- Scoring & Evaluation (+1 / -0.25) ---
+    function finishExam() {
+      let correct = 0;
+      let incorrect = 0;
+      let blank = 0;
+
+      const categoryStats = {};
+
+      currentExamQuestions.forEach(q => {
+        if (!categoryStats[q.categoria]) {
+          categoryStats[q.categoria] = { total: 0, correct: 0, incorrect: 0, blank: 0 };
+        }
+        categoryStats[q.categoria].total++;
+
+        const userAns = userAnswers[q.id];
+        if (userAns === undefined) {
+          blank++;
+          categoryStats[q.categoria].blank++;
+        } else if (userAns === q.respuestaCorrecta) {
+          correct++;
+          categoryStats[q.categoria].correct++;
+        } else {
+          incorrect++;
+          categoryStats[q.categoria].incorrect++;
+        }
+      });
+
+      // Calculate formula: aciertos - (fallos / 4)
+      const rawPoints = correct - (incorrect * 0.25);
+      const netPoints = Math.max(0, rawPoints);
+      
+      // Scaled to 10 points
+      const scoreOn10 = ((netPoints / currentExamQuestions.length) * 10).toFixed(2);
+
+      // Render Summary Cards
+      document.getElementById("result-score").innerText = scoreOn10;
+      document.getElementById("result-correct").innerText = correct;
+      document.getElementById("result-incorrect").innerText = incorrect;
+      document.getElementById("result-blank").innerText = blank;
+      document.getElementById("result-net").innerText = `${netPoints.toFixed(2)} pts`;
+
+      // Render Category Breakdown
+      const catContainer = document.getElementById("results-category-breakdown");
+      catContainer.innerHTML = "";
+
+      Object.keys(categoryStats).forEach(cat => {
+        const stats = categoryStats[cat];
+        const catPoints = (stats.correct - (stats.incorrect * 0.25)).toFixed(2);
+        const div = document.createElement("div");
+        div.className = "flex items-center justify-between p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs sm:text-sm";
+        div.innerHTML = `
+          <span class="font-bold text-slate-800">${cat}</span>
+          <div class="flex items-center space-x-4">
+            <span class="text-emerald-600 font-semibold">${stats.correct} aciertos</span>
+            <span class="text-rose-600 font-semibold">${stats.incorrect} fallos</span>
+            <span class="text-slate-500">${stats.blank} en blanco</span>
+            <span class="bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded">${catPoints} pts</span>
+          </div>
+        `;
+        catContainer.appendChild(div);
+      });
+
+      // Render Detailed Question Review
+      const reviewContainer = document.getElementById("results-questions-review");
+      reviewContainer.innerHTML = "";
+
+      currentExamQuestions.forEach((q, idx) => {
+        const userAns = userAnswers[q.id];
+        const isCorrect = userAns === q.respuestaCorrecta;
+        const isBlank = userAns === undefined;
+
+        let statusBadge = '';
+        if (isBlank) statusBadge = '<span class="bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md text-xs font-bold">En Blanco (0 pts)</span>';
+        else if (isCorrect) statusBadge = '<span class="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-md text-xs font-bold"><i class="fa-solid fa-check mr-1"></i> Correcta (+1 pt)</span>';
+        else statusBadge = '<span class="bg-rose-100 text-rose-700 px-2.5 py-1 rounded-md text-xs font-bold"><i class="fa-solid fa-xmark mr-1"></i> Incorrecta (-0.25 pts)</span>';
+
+        const div = document.createElement("div");
+        div.className = `p-5 rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/20' : isBlank ? 'border-slate-200 bg-slate-50' : 'border-rose-200 bg-rose-50/20'} space-y-3`;
+        
+        div.innerHTML = `
+          <div class="flex justify-between items-start">
+            <span class="font-bold text-slate-700 text-sm">Pregunta ${idx + 1}</span>
+            ${statusBadge}
+          </div>
+          <p class="font-medium text-slate-800 text-sm">${q.pregunta}</p>
+          <div class="space-y-1.5 text-xs">
+            ${q.opciones.map((opt, optIdx) => {
+              let optStyle = "text-slate-600 p-2 rounded-lg bg-white border border-slate-200";
+              if (optIdx === q.respuestaCorrecta) {
+                optStyle = "text-emerald-800 font-bold p-2 rounded-lg bg-emerald-100 border border-emerald-300";
+              }
+              if (userAns === optIdx && !isCorrect) {
+                optStyle = "text-rose-800 font-bold p-2 rounded-lg bg-rose-100 border border-rose-300";
+              }
+              return `<div class="${optStyle}">${opt}</div>`;
+            }).join('')}
+          </div>
+        `;
+        reviewContainer.appendChild(div);
+      });
+
+      switchView("results");
+    }
+  </script>
+</body>
+</html>

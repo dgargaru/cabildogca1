@@ -1,0 +1,717 @@
+[
+  {
+    "id": 1,
+    "categoria": "Régimen Local",
+    "pregunta": "1. Según la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local (LRBRL), ¿cuál de las siguientes materias NO se considera una competencia propia de los Municipios?",
+    "opciones": [
+      "Urbanismo: planeamiento, gestión, ejecución y disciplina urbanística.",
+      "Protección civil, prevención y extinción de incendios.",
+      "Sanidad animal."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 2,
+    "categoria": "Régimen Local",
+    "pregunta": "2. De conformidad con lo dispuesto en el artículo 20.1.a) de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local (LBRL), según la organización municipal básica, ¿qué órganos existen en todos los Ayuntamientos, con independencia de su número de habitantes?:",
+    "opciones": [
+      "El Alcalde, los Tenientes de Alcalde y el Pleno.",
+      "El Alcalde, la Junta de Gobierno Local y el Pleno.",
+      "El Alcalde, la Comisión Especial de Cuentas y la Junta de Gobierno Local."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 3,
+    "categoria": "Régimen Local",
+    "pregunta": "3. De acuerdo con lo dispuesto en el artículo 25.2.a) de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local (LBRL), ¿cuál de las siguientes materias es una competencia propia que el Municipio ejercerá en todo caso?:",
+    "opciones": [
+      "La gestión de los servicios de educación universitaria.",
+      "La promoción y gestión de la vivienda de protección pública con criterios de sostenibilidad financiera.",
+      "La regulación del transporte interurbano de viajeros."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 4,
+    "categoria": "Régimen Local",
+    "pregunta": "4. De acuerdo con lo dispuesto en el artículo 65.2.a) de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local (LBRL), cuando la Administración del Estado o de una Comunidad Autónoma considera que un acuerdo de una Entidad Local infringe el ordenamiento jurídico, puede formular un requerimiento previo para que lo anule. ¿En qué plazo debe formularse dicho requerimiento?:",
+    "opciones": [
+      "En el plazo de un mes a contar desde la recepción de la comunicación del acuerdo.",
+      "En el plazo de dos meses a contar desde la recepción de la comunicación del acuerdo.",
+      "En el plazo de quince días a partir de la recepción de la comunicación del acuerdo."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 5,
+    "categoria": "Régimen Local",
+    "pregunta": "5. De acuerdo con lo dispuesto en el artículo 36.1, b) de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local (LBRL), establece que son competencias propias de la Diputación o entidad equivalente las que le atribuyan en este concepto las leyes del Estado y de las Comunidades Autónomas en los diferentes sectores de la acción pública y, en todo caso:",
+    "opciones": [
+      "La asistencia y cooperación jurídica, económica y técnica a los Municipios, especialmente los de menor capacidad económica y de gestión. En todo caso garantizará en los municipios de menos de 1.000 habitantes la prestación de los servicios de secretaría e intervención.",
+      "La asistencia y cooperación jurídica y técnica a los Municipios, especialmente los de menor capacidad económica y de gestión. En todo caso garantizará en los municipios de menos de 1.000 habitantes la prestación de los servicios de secretaría e intervención.",
+      "La asistencia y cooperación jurídica, económica y técnica a los Municipios, especialmente los de menor capacidad económica y de gestión. En todo caso garantizará en los municipios de menos de 5.000 habitantes la prestación de los servicios de secretaría e intervención."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 6,
+    "categoria": "Transparencia",
+    "pregunta": "6. De conformidad a lo dispuesto en el artículo 18.1, relativo a las \"causas de inadmisión\" de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, si un ciudadano solicita a una Administración Pública el acceso a una serie de documentos que contienen borradores, notas y resúmenes internos utilizados en la tramitación de un expediente administrativo y, ésta considera que no debe facilitar dicha información, ¿Cuál de las siguientes sería la causa legal correcta para inadmitir la solicitud?:",
+    "opciones": [
+      "La solicitud se refiere a información que afecta a la seguridad pública.",
+      "La solicitud se refiere a información que tiene carácter auxiliar o de apoyo.",
+      "La solicitud no está suficientemente motivada por parte del ciudadano."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 7,
+    "categoria": "Transparencia",
+    "pregunta": "7. De conformidad a lo dispuesto en el artículo 24, relativo a la \"Reclamación ante el Consejo de Transparencia y Buen Gobierno\", de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, una empresa presenta una solicitud de acceso a la información pública. La Administración resuelve denegando el acceso por silencio administrativo. ¿De qué plazo dispone la empresa para interponer la reclamación potestativa ante el Consejo de Transparencia y Buen Gobierno?:",
+    "opciones": [
+      "Tres meses, que es el plazo que tiene el Consejo para resolver.",
+      "No hay plazo, al tratarse de una resolución presunta.",
+      "Un mes, a contar desde el día siguiente a que se produzcan los efectos del silencio."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 8,
+    "categoria": "Transparencia",
+    "pregunta": "8. De conformidad a lo dispuesto en el artículo 19, relativo a la \"Tramitación\", de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, si un particular solicita información a un organismo público y, la misma, afecta a los intereses de una empresa privada, que es debidamente identificada. ¿Cómo debe proceder el organismo público en la tramitación de la solicitud?:",
+    "opciones": [
+      "Debe denegar directamente la solicitud para proteger los intereses de la empresa.",
+      "Debe conceder un plazo de quince días a la empresa para que pueda realizar las alegaciones que estime oportunas.",
+      "Debe conceder el acceso inmediatamente, ya que el derecho de acceso a la información pública prevalece sobre los intereses privados."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 9,
+    "categoria": "Transparencia",
+    "pregunta": "9. De conformidad con lo dispuesto en el artículo 32.1 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, el plazo de prescripción de las infracciones previstas en este título será de:",
+    "opciones": [
+      "Cinco años para las infracciones muy graves, tres años para las graves y un año para las leves.",
+      "Cinco años para las infracciones muy graves, dos años para las graves y un año para las leves.",
+      "Cuatro años para las infracciones muy graves, dos años para las graves y un año para las leves."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 10,
+    "categoria": "Igualdad",
+    "pregunta": "10. Según el artículo 6 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, ¿qué se entiende por discriminación indirecta por razón de sexo?:",
+    "opciones": [
+      "La situación en que una persona es tratada de manera menos favorable que otra en situación comparable por razón de su sexo.",
+      "La situación en que una disposición, criterio o práctica aparentemente neutros pone a personas de un sexo en desventaja particular con respecto a personas del otro, salvo que pueda justificarse objetivamente.",
+      "Cualquier comportamiento verbal o físico de índole sexual que tenga el propósito de atentar contra la dignidad de una persona."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 11,
+    "categoria": "Igualdad",
+    "pregunta": "11. En un procedimiento judicial donde la parte actora alega discriminación por razón de sexo, ¿cómo se distribuye la carga de la prueba según la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres?:",
+    "opciones": [
+      "La parte actora debe probar plenamente la existencia de la discriminación.",
+      "Ambas partes deben aportar pruebas por igual, y el juez decidirá en función de la sana crítica.",
+      "Corresponde a la persona demandada probar la ausencia de discriminación en las medidas adoptadas y su proporcionalidad."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 12,
+    "categoria": "Constitución Española",
+    "pregunta": "12. En el marco de la suspensión de derechos y libertades, ¿cuál de las siguientes afirmaciones es correcta respecto a la suspensión individual de derechos prevista en el artículo 55.2 de la Constitución Española?:",
+    "opciones": [
+      "Requiere la declaración previa de los estados de excepción o de sitio, y afecta a los derechos de secreto de las comunicaciones y de inviolabilidad del domicilio sin necesidad de resolución judicial.",
+      "Puede determinarse mediante ley orgánica para personas relacionadas con la investigación de bandas armadas o elementos terroristas, afectando a la duración máxima de la detención preventiva y a los derechos sobre el secreto de las comunicaciones y la inviolabilidad del domicilio, siempre con intervención judicial y control parlamentario.",
+      "Permite la suspensión de cualquier derecho fundamental, incluido la libertad de expresión, para personas integradas en bandas armadas, siempre que se autorice por el Ministro del Interior y se comunique a las Cortes Generales."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 13,
+    "categoria": "Constitución Española",
+    "pregunta": "13. Según la Constitución Española, la iniciativa legislativa popular encuentra una limitación material explícita en ciertas materias. ¿Cuál de las siguientes opciones refleja correctamente una de esas prohibiciones?:",
+    "opciones": [
+      "No procede en materias tributarias, de carácter internacional, ni en las relativas a la prerrogativa de gracia, pero sí para proponer reformas constitucionales.",
+      "No procede en materias propias de ley orgánica, de carácter internacional, ni en las relativas a la planificación general de la actividad económica.",
+      "No procede en materias propias de ley orgánica, tributarias, de carácter internacional, ni en lo relativo a la prerrogativa de gracia, y tampoco para la reforma constitucional."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 14,
+    "categoria": "Constitución Española",
+    "pregunta": "14. En relación con las garantías de los derechos fundamentales, el recurso de amparo ante el Tribunal Constitucional:",
+    "opciones": [
+      "Puede ser interpuesto por cualquier persona natural o jurídica que invoque un interés legítimo, así como por el Defensor del Pueblo y el Ministerio Fiscal, contra cualquier disposición sin rango de ley de los poderes públicos del Estado o de las Comunidades Autónomas.",
+      "Solo puede ser interpuesto una vez agotada la vía judicial procedente, y únicamente contra disposiciones de los poderes públicos que no tengan fuerza de ley.",
+      "Es admisible contra disposiciones sin rango de ley, actos jurídicos o simple vía de hecho de los poderes públicos, siempre que se haya agotado la vía judicial previa y la violación del derecho sea imputable de modo inmediato y directo a una acción u omisión del órgano judicial."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 15,
+    "categoria": "Constitución Española",
+    "pregunta": "15. De acuerdo con la Constitución Española, existen ciertos actos del Rey que, por su naturaleza, están exentos del refrendo ministerial o parlamentario. ¿Cuál de los siguientes actos se encuentra en esta categoría?:",
+    "opciones": [
+      "El nombramiento del Presidente del Gobierno tras la sesión de investidura.",
+      "La expedición de los Reales Decretos acordados en el Consejo de Ministros.",
+      "El nombramiento y relevo de los miembros civiles y militares de su Casa."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 16,
+    "categoria": "Constitución Española",
+    "pregunta": "16. En el supuesto hipotético de que se extinguieran todas las líneas de sucesión a la Corona llamadas en Derecho, ¿cuál sería el procedimiento constitucionalmente previsto para proveer a la sucesión?:",
+    "opciones": [
+      "El Gobierno, previa deliberación en Consejo de Ministros, propondrá un sucesor que deberá ser aprobado por mayoría absoluta de las Cortes Generales.",
+      "Las Cortes Generales, en sesión conjunta de ambas Cámaras, proveerán a la sucesión en la forma que más convenga a los intereses de España.",
+      "Se convocaría un referéndum consultivo para que el pueblo español decida entre monarquía y república, y en caso de optar por la primera, se iniciaría un proceso de reforma constitucional para designar una nueva dinastía."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 17,
+    "categoria": "Constitución Española",
+    "pregunta": "17. La Regencia, como institución para el ejercicio de las funciones de la Corona durante la minoría de edad o inhabilitación del Rey, tiene una composición que varía según las circunstancias. Si, siendo el Rey menor de edad, no hubiera ninguna persona llamada a ejercer la Regencia según el orden del artículo 59 de la Constitución, ¿cómo se compondría la Regencia?:",
+    "opciones": [
+      "Sería nombrada por el Gobierno y estaría compuesta por tres personas: el Presidente del Gobierno, el Presidente del Congreso y el Presidente del Tribunal Supremo.",
+      "Sería nombrada por las Cortes Generales y se compondría de una, tres o cinco personas, que deberán ser españoles y mayores de edad.",
+      "Sería ejercida automáticamente por el Presidente del Consejo de Estado hasta que las Cortes Generales designen un Regente definitivo."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 18,
+    "categoria": "Constitución Española",
+    "pregunta": "18. El artículo 169 de la Constitución Española establece una prohibición temporal para la reforma constitucional. ¿Cuál de las siguientes situaciones impediría iniciar un procedimiento de reforma?:",
+    "opciones": [
+      "Durante la vigencia de un estado de alarma declarado en una parte del territorio nacional.",
+      "Durante el período de funciones de un Gobierno en funciones tras la celebración de elecciones generales.",
+      "Durante la tramitación de una moción de censura contra el Presidente del Gobierno."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 19,
+    "categoria": "Constitución Española",
+    "pregunta": "19. En el procedimiento de reforma ordinaria del artículo 167 de la Constitución, la celebración de un referéndum para ratificar la reforma es:",
+    "opciones": [
+      "Obligatoria en todos los casos, debiendo convocarse en los quince días siguientes a la aprobación de la reforma por las Cortes Generales.",
+      "Potestativa, y solo se celebrará si lo solicita, dentro de los quince días siguientes a su aprobación, una décima parte de los miembros de cualquiera de las Cámaras.",
+      "Potestativa, y se celebrará si lo solicita el Gobierno, el Defensor del Pueblo o cincuenta diputados o senadores."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 20,
+    "categoria": "Constitución Española",
+    "pregunta": "20. La iniciativa de reforma constitucional, según el artículo 166 de la Constitución, corresponde a los mismos sujetos que la iniciativa legislativa ordinaria, con ciertas particularidades. ¿Cuál de las siguientes afirmaciones sobre la iniciativa de las Asambleas de las Comunidades Autónomas es correcta?:",
+    "opciones": [
+      "Una sola Asamblea Legislativa puede presentar directamente una proposición de ley de reforma constitucional ante la Mesa del Congreso.",
+      "Las Asambleas de las Comunidades Autónomas pueden solicitar al Gobierno la adopción de un proyecto de ley de reforma o remitir a la Mesa del Congreso una proposición de ley, delegando ante dicha Cámara un máximo de tres miembros para su defensa.",
+      "Las Asambleas de las Comunidades Autónomas carecen de iniciativa para la reforma constitucional, la cual está reservada en exclusiva al Gobierno, al Congreso y al Senado."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 21,
+    "categoria": "Constitución Española",
+    "pregunta": "21. En el procedimiento de reforma agravada del artículo 168 de la Constitución, tras la disolución de las Cortes y la celebración de nuevas elecciones, las nuevas Cámaras deben:",
+    "opciones": [
+      "Ratificar la decisión de reforma por mayoría simple y, posteriormente, aprobar el nuevo texto por mayoría de dos tercios de ambas Cámaras.",
+      "Proceder directamente al estudio y aprobación del nuevo texto constitucional por mayoría de dos tercios, ya que la decisión de reforma fue tomada por las Cortes anteriores.",
+      "Ratificar la decisión de reforma por mayoría de dos tercios y, a continuación, someter el texto propuesto por las Cámaras anteriores a referéndum vinculante."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 22,
+    "categoria": "Constitución Española",
+    "pregunta": "22. En el procedimiento legislativo, si el Senado opone su veto a un proyecto de ley ordinaria aprobado por el Congreso, ¿qué mayoría necesita el Congreso para superar dicho veto?:",
+    "opciones": [
+      "Mayoría simple en una primera votación, o mayoría de dos tercios si la primera votación no tiene éxito.",
+      "Mayoría absoluta en una primera votación, o mayoría simple transcurridos dos meses desde la interposición del veto.",
+      "Mayoría de tres quintos en cualquier caso, para garantizar un amplio consenso tras el desacuerdo entre las Cámaras."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 23,
+    "categoria": "Constitución Española",
+    "pregunta": "23. Las Comisiones de Investigación creadas por el Congreso, el Senado o ambas Cámaras conjuntamente tienen ciertas limitaciones en su actuación. ¿Cuál de las siguientes afirmaciones es correcta respecto a sus conclusiones?:",
+    "opciones": [
+      "Sus conclusiones son vinculantes para los Tribunales de Justicia y deben ser incorporadas como hechos probados en los procesos judiciales relacionados.",
+      "Sus conclusiones no son vinculantes para los Tribunales, pero el resultado de la investigación debe ser comunicado al Ministerio Fiscal para que ejercite, en su caso, las acciones oportunas.",
+      "Sus conclusiones son vinculantes para la Administración Pública, que está obligada a iniciar los procedimientos sancionadores o disciplinarios que de ellas se derivan."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 24,
+    "categoria": "Constitución Española",
+    "pregunta": "24. La Diputación Permanente es el órgano que asegura la continuidad de las Cámaras fuera de los periodos de sesiones o cuando estas están disueltas. ¿Cuál de las siguientes funciones NO corresponde a la Diputación Permanente del Congreso?:",
+    "opciones": [
+      "Convalidar o derogar Decretos-leyes aprobados por el Gobierno.",
+      "Ejercer las competencias de la Cámara en relación con los estados de alarma, excepción y sitio.",
+      "Aprobar proyectos de ley orgánica que hayan sido declarados urgentes por el Gobierno."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 25,
+    "categoria": "Constitución Española",
+    "pregunta": "25. En relación con la legitimación para interponer un recurso de inconstitucionalidad, ¿cuál de las siguientes afirmaciones es correcta?:",
+    "opciones": [
+      "Están legitimados el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, y también el Ministerio Fiscal en defensa de la legalidad.",
+      "Están legitimados los órganos colegiados ejecutivos de las Comunidades Autónomas y las Asambleas de las mismas, contra todo tipo de normas del Estado.",
+      "Están legitimados el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados y 50 Senadores, sin restricción material, mientras que los órganos autonómicos solo pueden recurrir normas estatales que afecten a su autonomía."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 26,
+    "categoria": "Unión Europea",
+    "pregunta": "26. Dentro de la estructura institucional de la Unión Europea, el Consejo Europeo y el Consejo de la Unión Europea (o \"Consejo\") son dos instituciones distintas con funciones diferenciadas. ¿Cuál de las siguientes afirmaciones describe correctamente la principal diferencia funcional entre ambas?:",
+    "opciones": [
+      "El Consejo Europeo ejerce la función legislativa de la Unión, mientras que el Consejo de la Unión Europea se encarga de la política exterior y de seguridad común.",
+      "El Consejo Europeo da a la Unión los impulsos necesarios para su desarrollo y define sus orientaciones y prioridades políticas generales, sin ejercer funciones legislativas. El Consejo de la Unión Europea ejerce la función legislativa y presupuestaria, conjuntamente con el Parlamento Europeo.",
+      "El Consejo de la Unión Europea está compuesto por los Jefes de Estado o de Gobierno y tiene la máxima autoridad política, mientras que el Consejo Europeo está formado por ministros sectoriales y se encarga de la gestión diaria de las políticas comunes."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 27,
+    "categoria": "Unión Europea",
+    "pregunta": "27. La Presidencia del Consejo de la Unión Europea es ejercida por los Estados miembros mediante un sistema de rotación igualitaria. Sin embargo, existe una excepción notable a esta regla. ¿Qué formación del Consejo no está presidida por el Estado miembro que ejerce la presidencia rotatoria?:",
+    "opciones": [
+      "El Consejo de Asuntos Generales.",
+      "El Consejo de Asuntos Exteriores.",
+      "El Consejo de Asuntos Económicos y Financieros (ECOFIN)."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 28,
+    "categoria": "Unión Europea",
+    "pregunta": "28. La Comisión Europea funciona bajo el principio de colegialidad, lo que implica una responsabilidad colectiva en la toma de decisiones. ¿Cuál es una consecuencia directa y fundamental de este principio?:",
+    "opciones": [
+      "Todas las decisiones de la Comisión deben ser adoptadas por unanimidad de todos sus miembros.",
+      "Los miembros de la Comisión, aunque propuestos por los Estados miembros, no pueden aceptar instrucciones de ningún gobierno y son colectivamente responsables de las decisiones ante el Parlamento Europeo.",
+      "Cada Comisario es individualmente responsable de las decisiones tomadas en su área de competencia, pudiendo ser cesado por el Parlamento Europeo mediante una moción de censura individual."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 29,
+    "categoria": "Unión Europea",
+    "pregunta": "29. ¿Cuál es el procedimiento para la elección del Presidente del Consejo Europeo?:",
+    "opciones": [
+      "Es elegido por el Parlamento Europeo a propuesta de los grupos políticos mayoritarios, por un mandato de cinco años.",
+      "La presidencia es rotatoria y la asume el Jefe de Estado o de Gobierno del país que ostenta la presidencia del Consejo de la Unión Europea.",
+      "Es elegido por el propio Consejo Europeo por mayoría cualificada, para un mandato de dos años y medio, renovable una sola vez."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 30,
+    "categoria": "Cabildos Insulares",
+    "pregunta": "30. Según la Ley 8/2015, de 1 de abril, de Cabildos Insulares, ¿cuáles son los órganos necesarios de los Cabildos?:",
+    "opciones": [
+      "Presidente, pleno y junta de gobierno.",
+      "Presidente, pleno y consejos de barrio.",
+      "Pleno, presidente, vicepresidente o vicepresidentes y consejo de gobierno insular."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 31,
+    "categoria": "Cabildos Insulares",
+    "pregunta": "31. De acuerdo con lo dispuesto en la Ley 8/2015, de 1 de abril, de Cabildos Insulares, el órgano que aprueba el Reglamento Orgánico del Cabildo es:",
+    "opciones": [
+      "La Comunidad Autónoma.",
+      "El Presidente del Cabildo.",
+      "El Pleno del Cabildo."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 32,
+    "categoria": "Cabildos Insulares",
+    "pregunta": "32. De conformidad con el artículo 84.2 de la Ley 8/2015, de 1 de abril, de Cabildos Insulares, contra los actos que no agoten la vía administrativa dictados por los consejeros o consejeras titulares de áreas o departamentos insulares, los coordinadores o coordinadoras insulares y los directores o directoras insulares, cabe interponer:",
+    "opciones": [
+      "Recurso especial ante la presidencia del Cabildo Insular.",
+      "Recurso potestativo de reposición.",
+      "Recurso de alzada ante la presidencia del Cabildo Insular."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 33,
+    "categoria": "Cabildos Insulares",
+    "pregunta": "33. Las normas reglamentarias de los Cabildos Insulares se publicarán:",
+    "opciones": [
+      "Íntegramente y únicamente en el Boletín Oficial de Canarias.",
+      "Íntegramente y únicamente en el boletín oficial de la provincia que corresponda.",
+      "Ninguna es correcta."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 34,
+    "categoria": "Estatuto de Autonomía de Canarias",
+    "pregunta": "34. El procedimiento de reforma del Estatuto de Autonomía de Canarias requiere una compleja tramitación tanto en el ámbito autonómico como en el estatal. Para la aprobación de la propuesta de reforma en el Parlamento de Canarias, ¿qué mayoría se exige?:",
+    "opciones": [
+      "Mayoría absoluta del Pleno en una votación final sobre el conjunto del texto.",
+      "Mayoría de dos tercios del Pleno del Parlamento de Canarias.",
+      "Mayoría de tres quintos de los miembros del Parlamento de Canarias."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 35,
+    "categoria": "Estatuto de Autonomía de Canarias",
+    "pregunta": "35. En la organización territorial de Canarias, los Cabildos Insulares son instituciones clave. Según el Estatuto de Autonomía, ¿cuál es su naturaleza jurídica y su posición en el sistema institucional?:",
+    "opciones": [
+      "Son meras entidades locales con competencias delegadas por el Gobierno de Canarias, subordinadas jerárquicamente a este.",
+      "Son instituciones de la Comunidad Autónoma que, además de ser órganos de gobierno, administración y representación de cada isla, asumen competencias autonómicas y tienen autonomía para la gestión de sus intereses.",
+      "Son órganos desconcentrados de la Administración autonómica en cada isla, encargados de la ejecución de las políticas regionales a nivel insular."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 36,
+    "categoria": "Procedimiento Administrativo",
+    "pregunta": "36. Las personas que se relacionan con las Administraciones Públicas tienen del derecho a ser asistidos en el uso de medios electrónicos en sus relaciones con las Administraciones Públicas:",
+    "opciones": [
+      "Previa solicitud.",
+      "En los casos de carencia de formación en medios electrónicos.",
+      "En todo caso."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 37,
+    "categoria": "Procedimiento Administrativo",
+    "pregunta": "37. En cada Administración Pública deberá existir un Registro Electrónico General Único para toda ella, a través del cual se presentarán siempre todos los documentos dirigidos a sus organismos vinculados o dependientes:",
+    "opciones": [
+      "Los Organismos vinculados o dependientes de cada Administración Pública están obligados a disponer de un Registro Electrónico propio de cada uno.",
+      "Los Organismos vinculados o dependientes de cada Administración Pública tienen la opción de disponer o no disponer de Registro Electrónico propio.",
+      "Ninguna es correcta."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 38,
+    "categoria": "Procedimiento Administrativo",
+    "pregunta": "38. Señalar la opción incorrecta: Están obligados a relacionarse electrónicamente con las Administraciones Públicas:",
+    "opciones": [
+      "Las personas jurídicas, en todo caso.",
+      "Los entes, cuando tengan personalidad jurídica.",
+      "Las personas físicas actuando como representantes de aquellas personas físicas o jurídicas que tengan obligación de relacionarse electrónicamente con la Administración Pública."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 39,
+    "categoria": "Procedimiento Administrativo",
+    "pregunta": "39. Los actos administrativos deberán producirse generalmente de forma escrita, pero si se dictaran oralmente:",
+    "opciones": [
+      "Quien los haya dictado deberá ratificarlos por escrito posteriormente.",
+      "En todo caso, el funcionario o titular del órgano inferior deberá dejar constancia escrita, expresando la autoridad de quien procede el acto.",
+      "Solo cuando sea necesaria la constancia escrita, el funcionario o titular del órgano inferior deberá dejarla, firmada por él, expresando la autoridad de quien procede."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 40,
+    "categoria": "Procedimiento Administrativo",
+    "pregunta": "40. Quedan exonerados de motivación los actos administrativos:",
+    "opciones": [
+      "Que admitan pruebas propuestas por los interesados.",
+      "De ampliación de plazos.",
+      "De ejercicio de potestades discrecionales."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 41,
+    "categoria": "Procedimiento Administrativo",
+    "pregunta": "41. Cuando se trate de actos de finalización del procedimiento, la motivación se realizará conforme con las normas reguladoras de las:",
+    "opciones": [
+      "Convocatorias de Procedimientos selectivos.",
+      "Procedimientos de concurrencia competitiva.",
+      "Ambos, pero debiendo en todo caso quedar acreditados los fundamentos de la Resolución."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 42,
+    "categoria": "Procedimiento Administrativo",
+    "pregunta": "42. Deberán ser motivados:",
+    "opciones": [
+      "Los acuerdos de suspensión de actos administrativos, cuando limiten derechos subjetivos o intereses legítimos.",
+      "Los actos de realización de actuaciones complementarias.",
+      "Los actos de desistimiento de la Administración en todo caso."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 43,
+    "categoria": "Sector Público",
+    "pregunta": "43. Es causa de abstención o recusación el parentesco entre un funcionario y:",
+    "opciones": [
+      "El hijo del hermano de su esposa (es el sobrino de su esposa).",
+      "El hijo del hermano de su padre (es su primo carnal).",
+      "El hermano del padre de su esposa (es el tío de su esposa)."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 44,
+    "categoria": "Sector Público",
+    "pregunta": "44. Puede existir duplicidad de órganos administrativos con iguales funciones si se encuentran en:",
+    "opciones": [
+      "Otra Administración Pública.",
+      "Distinto territorio y población.",
+      "Otra Administración Pública o en distinto territorio y población."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 45,
+    "categoria": "Sector Público",
+    "pregunta": "45. La creación de cualquier órgano administrativo exigirá, como mínimo y aparte de la delimitación de sus funciones y competencias y además de la dotación de los créditos necesarios para su puesta en marcha y funcionamiento, la determinación de:",
+    "opciones": [
+      "Su forma de integración en la Administración Pública.",
+      "Su dependencia jerárquica.",
+      "Su dependencia jerárquica y su forma de integración en la Administración Pública."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 46,
+    "categoria": "Régimen Local",
+    "pregunta": "46. En virtud de lo dispuesto en el artículo 123 de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, corresponde al Pleno las siguientes atribuciones:",
+    "opciones": [
+      "La aprobación y modificación de los reglamentos de naturaleza orgánica.",
+      "La aprobación del proyecto del presupuesto.",
+      "Establecer directrices generales de la acción del gobierno municipal y asegurar su continuidad."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 47,
+    "categoria": "Régimen Local",
+    "pregunta": "47. En virtud de lo dispuesto en el artículo 130 Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, son órganos directivos:",
+    "opciones": [
+      "El Secretario General del Pleno.",
+      "Miembros de la Junta de Gobierno Local.",
+      "El Consejo Social de la Ciudad."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 48,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "48. En prevención de riesgos laborales y frente al empresario, el trabajador tiene derecho a:",
+    "opciones": [
+      "Protección eficaz en materia de seguridad y salud en el trabajo.",
+      "Protección específica en materia de seguridad y salud en su ámbito laboral y sindical.",
+      "Los dos anteriores."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 49,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "49. Según la Ley de Prevención de Riesgos Laborales, no se prevé la posibilidad de concertar operaciones de seguro que tengan como fin garantizar como ámbito de cobertura a:",
+    "opciones": [
+      "Los trabajadores autónomos respecto a ellos mismos.",
+      "Las sociedades cooperativas respecto a sus socios cuya actividad consista en la prestación de su trabajo personal.",
+      "Las sociedades cooperativas respecto a todos sus socios."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 50,
+    "categoria": "Prevención de Riesgos Laborales",
+    "pregunta": "50. En Prevención de Riesgos Laborales es un principio de la acción preventiva:",
+    "opciones": [
+      "Adaptar el trabajo a la persona.",
+      "Adaptar la persona al trabajo.",
+      "Adaptar la normativa a las características del trabajador."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 51,
+    "categoria": "Contratación del Sector Público",
+    "pregunta": "51. La celebración de contratos por parte de las Administraciones Públicas requerirá la previa tramitación del expediente de contratación, que se inicia:",
+    "opciones": [
+      "Con un certificado de existencia de crédito o documento equivalente, que acredite la existencia de financiación y la fiscalización previa de la intervención.",
+      "Con la redacción de los pliegos de cláusulas administrativas particulares y de prescripciones técnicas que hayan de regir el contrato.",
+      "Con la motivación, por el órgano de contratación, de la necesidad del contrato en los términos previstos en el artículo 28 de la Ley de Contratos del Sector Público."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 52,
+    "categoria": "Contratación del Sector Público",
+    "pregunta": "52. En relación con los contratos menores:",
+    "opciones": [
+      "En el expediente de contratación en contratos menores se justificará que no se está alterando el objeto del contrato para evitar la aplicación de las reglas generales de contratación, y que el contratista no ha suscrito más contratos menores que individual o conjuntamente superen la cifra que consta en el artículo 118.1 de la Ley de Contratos del Sector Público.",
+      "En los contratos menores la tramitación del expediente sólo exigirá la aprobación del gasto y la incorporación al mismo de la factura correspondiente, que deberá reunir los requisitos que las normas de desarrollo de la Ley de Contratos del Sector Público establezcan.",
+      "Se consideran contratos menores los contratos de valor estimado inferior a 45.000 euros, cuando se trate de contratos de obras, o a 16.000 euros, cuando se trate de contratos de suministro o de servicios."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 53,
+    "categoria": "Contratación del Sector Público",
+    "pregunta": "53. Están legitimados para interponer recurso especial en materia de contratación:",
+    "opciones": [
+      "Cualquier persona física o jurídica, aunque no haya participado en el procedimiento.",
+      "Solamente las personas, físicas o jurídicas, que hayan participado en el procedimiento a título de licitadores, y las organizaciones sindicales cuando las actuaciones o decisiones recurribles pudieran afectar a sus intereses.",
+      "Cualquier persona física o jurídica cuyos derechos o intereses legítimos, individuales o colectivos, se hayan visto perjudicados o puedan resultar afectados, de manera directa o indirecta, por las decisiones objeto del recurso."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 54,
+    "categoria": "Protección de Datos",
+    "pregunta": "54. Conforme al artículo 6 de la Ley Orgánica 3/2018, relativo al tratamiento basado en el consentimiento del afectado, señale la afirmación correcta:",
+    "opciones": [
+      "El consentimiento del afectado puede entenderse otorgado cuando exista inacción o silencio, siempre que se haya informado previamente del tratamiento de los datos personales.",
+      "Cuando el tratamiento se base en el consentimiento para una pluralidad de finalidades, bastará con una autorización genérica siempre que las finalidades estén relacionadas entre sí.",
+      "No podrá supeditarse la ejecución de un contrato a que el afectado consienta el tratamiento de datos personales para finalidades que no guarden relación con el mantenimiento, desarrollo o control de la relación contractual."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 55,
+    "categoria": "Protección de Datos",
+    "pregunta": "55. Conforme al artículo 13 de la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, señale la afirmación correcta:",
+    "opciones": [
+      "Cuando el responsable trate una gran cantidad de datos relativos al afectado y este ejercite su derecho de acceso sin especificar si se refiere a todos o a parte de los datos, el responsable deberá facilitar la totalidad de la información disponible, sin posibilidad de requerir precisión adicional, en aplicación directa del artículo 15 del Reglamento (UE) 2016/679.",
+      "El derecho de acceso se entenderá otorgado cuando el responsable facilite al afectado un sistema de acceso remoto, directo y seguro a la totalidad de sus datos personales que garantice de modo permanente dicho acceso, bastando la comunicación del modo de acceso; no obstante, el interesado podrá solicitar la información del artículo 15.1 del Reglamento (UE) 2016/679 que no estuviera incluida en dicho sistema.",
+      "El ejercicio del derecho de acceso podrá considerarse repetitivo cuando se formule más de una vez dentro del plazo de seis meses, en cuyo caso el responsable podrá denegarlo automáticamente sin necesidad de valorar la existencia de causa legítima."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 56,
+    "categoria": "Protección de Datos",
+    "pregunta": "56. Conforme al artículo 23 de la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, en relación con la obligación de consulta de los sistemas de exclusión publicitaria, señale la afirmación correcta:",
+    "opciones": [
+      "Quienes pretendan realizar comunicaciones de mercadotecnia directa deberán consultar previamente todos los sistemas de exclusión publicitaria existentes, cualquiera que sea su ámbito, sin que resulte suficiente la consulta de los sistemas incluidos en la relación publicada por la autoridad de control competente.",
+      "Quienes pretendan realizar comunicaciones de mercadotecnia directa deberán consultar previamente los sistemas de exclusión publicitaria que pudieran afectar a su actuación, entendiéndose cumplida dicha obligación mediante la consulta de los sistemas incluidos en la relación publicada por la autoridad de control competente, salvo que el afectado hubiera prestado su consentimiento conforme a la ley orgánica para recibir la comunicación de quien pretenda realizarla.",
+      "La consulta previa de los sistemas de exclusión publicitaria será exigible en todo caso, incluso cuando el afectado hubiera prestado su consentimiento expreso para recibir comunicaciones comerciales del responsable que pretenda realizarlas."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 57,
+    "categoria": "Cabildos Insulares",
+    "pregunta": "57. De conformidad con el artículo 60 de la ley 8/2015, de 1 de abril, de Cabildos Insulares, el Consejo de Gobierno Insular ejerce funciones:",
+    "opciones": [
+      "Ejecutivas y consultivas.",
+      "Ejecutivas y administrativas.",
+      "Ejecutivas, consultivas y administrativas."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 58,
+    "categoria": "Cabildos Insulares",
+    "pregunta": "58. De conformidad con el art. 54 de la ley 8/2015, de 1 de abril, de Cabildos Insulares, señale la afirmación correcta en relación con las comisiones de pleno:",
+    "opciones": [
+      "El pleno se organiza en las comisiones que determine el reglamento orgánico, pudiendo ser permanentes o especiales.",
+      "Los consejeros insulares no adscritos se integrarán sin voz ni voto en las comisiones del pleno, en los términos que determine el reglamento de organización del cabildo insular.",
+      "Corresponde la presidencia del pleno al presidente del Cabildo insular, sin que pueda delegarla en otros miembros de la corporación."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 59,
+    "categoria": "Régimen Local",
+    "pregunta": "59. La Ley Reguladora de las Bases de Régimen Local, establece que el órgano de máxima representación política de los ciudadanos en el gobierno municipal de los municipios de gran población:",
+    "opciones": [
+      "Alcalde.",
+      "Distritos.",
+      "Pleno."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 60,
+    "categoria": "Régimen Local",
+    "pregunta": "60. Según lo dispuesto en el artículo 126 Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, a quién responde políticamente la Junta de Gobierno Local en los municipios de gran población?:",
+    "opciones": [
+      "Al Pleno.",
+      "Al Alcalde.",
+      "A los ciudadanos."
+    ],
+    "respuestaCorrecta": 0
+  },
+  {
+    "id": 61,
+    "categoria": "Constitución Española",
+    "pregunta": "61. Según la Constitución Española, la suspensión de determinados derechos fundamentales:",
+    "opciones": [
+      "Puede ser acordada por el Gobierno mediante Real Decreto-ley en caso de urgencia.",
+      "Requiere la declaración previa del estado de excepción o de sitio por el Congreso de los Diputados.",
+      "Afecta en todo caso al derecho a la tutela judicial efectiva."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 62,
+    "categoria": "Constitución Española",
+    "pregunta": "62. ¿Qué requisito de mayoría y en qué momento de la votación exige la Constitución Española para la aprobación, modificación o derogación de una Ley Orgánica?:",
+    "opciones": [
+      "Mayoría absoluta del Congreso en una votación sobre cada uno de los artículos del proyecto.",
+      "Mayoría de tres quintos del Congreso en una votación final sobre el conjunto del proyecto.",
+      "Mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto."
+    ],
+    "respuestaCorrecta": 2
+  },
+  {
+    "id": 63,
+    "categoria": "Sector Público",
+    "pregunta": "63. Conforme al artículo 24 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, ¿quién es el órgano competente para decidir en un procedimiento de recusación?:",
+    "opciones": [
+      "El propio funcionario recusado.",
+      "El superior jerárquico de quien ha sido recusado.",
+      "El órgano que inició el procedimiento administrativo."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 64,
+    "categoria": "Constitución Española",
+    "pregunta": "64. De conformidad con lo dispuesto en el artículo 99.3 de la Constitución Española, ¿cuál es la mayoría necesaria en el Congreso de los Diputados para la elección del Presidente del Gobierno en primera votación?",
+    "opciones": [
+      "Mayoría simple.",
+      "Mayoría absoluta (mitad más uno).",
+      "Mayoría de tres quintos."
+    ],
+    "respuestaCorrecta": 1
+  },
+  {
+    "id": 65,
+    "categoria": "Procedimiento Administrativo",
+    "pregunta": "65. Según el artículo 38 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿desde cuándo producen efectos los actos administrativos?:",
+    "opciones": [
+      "Desde la fecha en que se dicten, salvo que se disponga otra cosa.",
+      "Siempre desde el día siguiente a su notificación o publicación.",
+      "Únicamente a partir de su notificación al interesado, sin excepción."
+    ],
+    "respuestaCorrecta": 0
+  }
+]
